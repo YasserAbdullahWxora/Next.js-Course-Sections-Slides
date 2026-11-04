@@ -4,6 +4,8 @@ The rules every day's deck follows. Based on the reference PDFs in `Refrences/` 
 
 Style: **Arabic-first neo-brutalism**. Warm cream paper, near-black ink, loud yellow + orange-red, thick 4px borders, hard offset shadows (no blur), English terms set in a mono typeface inside yellow boxes, dark cover/divider slides.
 
+> **Skill:** this design system is packaged as the Claude skill [`yehia-tech-slides/`](yehia-tech-slides/SKILL.md): `slidekit.py` (theme + layout + components), `render.py` (screenshots + PDF), `example_deck.py`, and `reference/` (the up-to-date rules). Copies live in `~/.claude/skills/` and the project `.claude/skills/`, so any Claude Code session can use it. New decks should use it; the numbered files below are the original notes.
+
 | File | What it covers |
 |---|---|
 | [01-colors.md](01-colors.md) | Palette tokens and where each one is used |

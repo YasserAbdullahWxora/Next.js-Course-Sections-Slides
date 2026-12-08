@@ -1,0 +1,135 @@
+,======== Section 1 (SQL introduction) ========>
+اكيد اخدت بالك في كل الـ Lessons اللي فاتت
+ان الـ output كان ترتيبه مش على مزاجنا اوي
+الـ lesson ده بسيط خالص هدفنا فيه اننا نقدر نرتب الـ Output زي ما احنا عايزين
+بس خالينا متفقين ان sql by default doesn't gurantee order
+يعني ايه؟
+يعني لو ما طلبتش انك ترتب الـ Output بشكل معين 
+فمفيش اي ضمان لترتيب معين للـ Output
+طب ثانية واحدة كده نجرب الكلام ده
+لو كتبنا select * from products;
+ايه ده ما الـ Output شكله مترتب وجميل اهه
+دي حقيقة
+وممكن تبدأ تعمل نظريات في دماغك زي ان الـ rows مترتبة by default بالـ id او بترتيب دخول الداتا في الداتا بيز مثلا
+بس في الواقع الترتيب اللي ادامك ده غير مضمون بالمرة 
+يعني sql مش بتضمن خالص ان الترتيب ده هيفضل موجود
+ووارد جدا يتغير على حس.ب تغيرات الداتا
+امال ازاي نضمن طيب ترتيب معين 
+احب اقدملك Order by
+ع keyword جديدة بترتب الـ Output على حسب الـ column اللي احنا عايزينه
+يعني لو عايزين نرتب الـ Products دي على حسب سعرهم فممكن نزود على الـ query اللي فاتت
+Order by price;
+خدت بالك اكيد ان الترتيب تصاعدي او ascending
+ع by default 
+بس لو عايزين نرتبهم تنازليا او descending ممكن نستخدم desc بعد اسم الـ column 
+وفي ASC لو عايزهم تصاعديا بس زي ما قولنا هم by default بيبقوا مترتبين تصاعديا
+========Section 2 ( multiple columns) =========>
+
+
+في بعض الاحيان بنبقى عايزين نرتب الـ rows باكتر من column
+زي مثلا هنا table الـ Orders 
+لو عملنا Order by status desc 
+هنلاقي الـ rows أترتبت على حسب الـ status ابجديا، من اكبر حرف لأصغر حرف
+وكل الـ Orders اللي ليهم نفس الـ status بقوا ورا بعض
+لو انا كمان بقى عايز ارتب الـ Orders دي اللي ليهم نفس الـ status على حسب سعرهم تصاعديا
+اقدر اعمل Order by column تاني وهو total_amount
+فممكن نزود على الـ query comma total_amount 
+وبكده هنلاقي ان الـ rows اترتبت تنازليا بالـ status في الاول
+وفي حالة ان في rows ليهم نفس الـ status فاترتبوا تصاعديا على حسب الـ total_amount
+
+
+========Section 3 (nulls) =========>
+ندخل بقى على سؤال الموسم وكل موسم
+ماذا عن null
+واينما ذكرت null ذكر table الـ employees على طول
+هات يا ابني العشر موظفين بتوعنا
+لو عملنا Order by الـ salary
+تفتكر الـ rows اللي فيها salary بـ null هتطلع في الاول ولا في الآخر
+خالينا نجرب
+هنعمل run للـ query هنلاقي الـ nulls طلعوا في الآخر
+في الواقع postgres بتتعامل مع Nulls على انهم اكبر من اي value في Order by
+يعني في الحالة دي علشان هو الترتيب asc والـ nulls اكبر value
+هيبقوا في الآخر
+بس لو خالينا الترتيب desc
+هيبقوا في الأول لأنهم اكبر من اكبر value
+بس خالي بالك الكلام ده في Postgres بس والموضوع بيختلف من database للتانية
+يعني mysql مثلا عكس كده بالظبط
+
+
+ولمنع اللخبطة وعلشان يبقى معاك control اكتر فـ Postgres فيها feature لذيذة 
+وهي انك تحدد بنفسك nulls مفروض يطلعوا فين 
+بغض النظر بقى انت عامل Order by ascending و لا descending
+تقدر تستخدم nulls first لو عايز nulls يبقوا في الاول
+او nulls last لو عايز الـ Nulls يبقوا في الآخر
+وبأكد دي مالهاش دعوة بـ ascending و descending 
+ع Nulls first دايما هتخلي Nulls في الأول
+و Nulls last دايما هتخلي nulls في الآخر
+ع Null دي متعبة دايما
+خالينا نخش على اللي بعديه
+========Section 4 (Logical processing order) =========>
+
+
+كل الـ lessons اللي فاتت كنا بنعتمد بشكل اساسي على الـ Logical processing order diagram
+علشان نعرف ايه بيحصل قبل ايه
+وعلشان نعرف شكل الـ table اللي معانا لحد دلوقتي علشان نعمل عليه الخطوة اللي جايه
+ورغم عظمة الـ Logical processing order بس للأسف هيخذلنا المرادي مع Order by
+لأن Order بتتصرف بشكل مختلف في حالات مختلفة
+يعني مثلا according to logical processing order 
+ع Order by بتحصل بعد select
+عايزين نشوف ازاي order by بتشتغل مع الـ clauses التانية
+وبالتحديد select و group by
+اولا مع select 
+ معظم الـ databases ..
+بيسمحولك انك تعمل order by columns مش في الـ select
+يعني عادي جدا في table الـ products اني أ select الـ name بس
+واعمل order by الـ Price
+ثانيا مع group by
+لو انت مستخدم group by
+فمتقدرش تعمل Order غير بالـ columns اللي عامل group by بيها
+او تستخدم aggreagte function مع الـ colums التانية
+ولو ما عملتش كده هيطلعلك الـ error ده
+خلاص سمعت الـ rule ده كزا مرة قبل كده
+هو هو نفس الـ rule اللي كان بين group by و select
+و group by و having
+========Section 5 example =========>
+تعالى نحل examples
+Product name and categroy ordered by product price
+
+
+========Section 6 Summary ========>
+خالينا نعمل summary سريع للنقط اللي اتكلمنا فيها
+اولا sql by default مش بتضمن رجوع الـ Output بترتيب معين او ثابت
+ولو عايزين ترتيب معين للـ rows بنستخدم Order by والـ column اللي هنرتب بيه
+وممكن نرتب الـ rows تصاعديا او تنازليا باستخدام asc و desc
+ولو محددناش فـ by default هيبقوا مترتبين تصاعديا
+وبالنسبة لـ Null فـ Postgres بتعاملهم على انهم اكبر من اكبر value فهيبقوا في الآخر لو الترتيب asc وهيبقوا في الاول لو الترتيب desc
+ولو عايز تحدد مكانهم تقدر تستخدم nulls first و nulls last
+وأخير تقدر تعمل order by بـ column مش في الـ Output اصلا او مش عامله select يعني
+ولو هتستخدم group by يبقى تقدر تعمل Order بالـ columns اللي في group by وأي column تاني يبقى جوا aggregate function
+
+
+
+
+-- Report the the orders sorted by total_amount descending
+select *
+from orders
+order by total_amount desc;
+--- Report the users and their odrers, ordered by users first and last names ascending
+--- and ordered by the total amount descending
+select *
+from users u
+join orders o
+        on u.id = o.user_id
+order by first_name, last_name, total_amount desc;
+select *
+from users u
+join orders o
+        on u.id = o.user_id
+order by u.first_name, u.last_name, o.total_amount desc;
+--- Report products sorted by how many times they are ordered descending
+select p.name, coalesce(sum(oi.quantity), 0)
+from products p
+left join order_items oi
+        on p.id = oi.product_id
+group by p.id, p.name
+order by sum(oi.quantity) desc nulls last, p.name;

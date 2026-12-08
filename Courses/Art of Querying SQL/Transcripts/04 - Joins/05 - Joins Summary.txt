@@ -1,0 +1,13 @@
+تعالوا نلخص كل أنواع الـ joins والـ steps اللي في كل واحدة فيهم
+أول نوع هو الـ cross join، وعبارة عن خطوة واحدة بس وهي الـ Cartesian product
+تاني نوع هو الـ inner join، وده أهمهم وأكترهم استخداما، وبيحتاج لـ qualifying condition
+وبيحصل فيه خطوتين: الـ Cartesian product، والـ qualification step اللي بنختار فيها الـ rows اللي بتحقق الـ condition دي
+تالت نوع هو الـ outer join، وبرضو فيه [غير واضح] وفيه تلات خطوات
+بنبدأ من الـ Cartesian product، بعد كده الـ qualification step، وبعد كده الـ preservation
+اللي بنرجّع فيها الـ rows اللي ملهاش match
+ممكن نرجّع من الـ table اللي على الشمال بـ left join، أو اللي على اليمين بـ right join، أو من الاتنين بـ full join
+وممكن نرسم الموضوع بشكل تاني
+عندنا تلات خطوات: Cartesian product، و qualification، و preservation
+لو عملنا أول خطوة ووقفنا يبقى ده cross join
+ولو كملنا لحد الـ qualification ووقفنا يبقى ده inner join
+ولو كملنا للآخر لحد الـ preservation يبقى ده outer join

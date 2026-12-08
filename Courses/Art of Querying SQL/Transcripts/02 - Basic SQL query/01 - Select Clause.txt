@@ -1,0 +1,43 @@
+** صوت صفارة وكورة**
+يلا بينا ننطلق من نقطة البداية وهي الـ select clause
+الـ SQL query اللي برتجع داتا دايما بتبدأ بـ select
+والهدف من الـ select اننا نحدد الـ columns اللي عايزنها في الـ final output
+لأن في أوقات كتير بنبقى محتاجين columns محددة بس
+يعني هنا مثلا انا مش عايز table الـ employees كله
+انا عايز اسماء الموظفين بس 
+وعلشان اعمل كده هقول select 
+first_name والـ last_name
+الاسم الأول والاسم الأخير
+
+
+الـ select clause بسيطة خالص في المرحلة دي
+بس عايزك تعرف عنها 3 حاجات
+اولا ان في حاجة اسمها aliasing
+وهي انك تغير اسم column في الـ Output مؤقتا
+يعني ممكن يكون مش عاجبك شكل first_name كده
+أنت عايزها تبقى كده *First Name*
+فتقدر تستخدم as بعد اسم الـ column وبعديها الأسم الجديد
+علشان تغير الأسم في الـ output
+تاني حاجة لازم تعرفها
+هي انك تقدر تستخدم الـ basic arithmetic operations
+اللي هم الـ +-*/ جوا الـ select
+يعني فرضا مثلا لو عندي bonus 15% على مرتبات الموظفين
+ممكن اقول select salary * 1.15
+وده هيطلعلي الـ salary بعد الـ bonus
+آخر حاجة لازم تعرفها
+احنا عاملين نقول انت لازم تبدأ الـ query بـ select
+والـ select بتستخدم علشان تختار columns محددة
+طيب افرض ان مش عايز اختار column محددة
+هنا في الحالة دي تقدر تستخدم select * ودي معناها كل الـ column
+دي كانت ال3 حاجات اللي مفروض تعرفهم عن الـ select clause
+Aliasing, Basic arithmetic operations, select *
+تعالى نطبق الكلام ده
+
+
+https://coral-app-oxw5r.ondigitalocean.app/course/1/lesson/video/1
+
+
+
+
+select first_name, salary, salary * 1.15 as "Salary after bonus"
+from employees;

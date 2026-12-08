@@ -1,6 +1,6 @@
 # Next.js 11 Days — Slides Design System (v2 · Yehia Tech style)
 
-The rules every day's deck follows. Based on the reference PDFs in `Refrences/` (Yehia Tech lesson resources) and implemented in the Day 0 deck (artifact https://claude.ai/artifact/RQ8seQuVFepjWZxx1FNcVm, PDF in `Slides/Day 0/`).
+The rules every day's deck follows. Based on the reference PDFs in `References/` (Yehia Tech lesson resources) and implemented in the Day 0 deck (artifact https://claude.ai/artifact/RQ8seQuVFepjWZxx1FNcVm, PDF in `Courses/Next.js 11 Days/Slides/`).
 
 Style: **Arabic-first neo-brutalism**. Warm cream paper, near-black ink, loud yellow + orange-red, thick 4px borders, hard offset shadows (no blur), English terms set in a mono typeface inside yellow boxes, dark cover/divider slides.
 
@@ -19,7 +19,7 @@ Style: **Arabic-first neo-brutalism**. Warm cream paper, near-black ink, loud ye
 
 ## Quick checklist for a new day
 
-- [ ] Read every lecture `.txt` for the day and any matching reference in `Refrences/`.
+- [ ] Read every lecture `.txt` for the day and any matching reference in `References/`.
 - [ ] One deck per day: cover → agenda → per lecture (dark divider + 1–2 core slides) → reference-map recap.
 - [ ] Core ideas only, one idea per slide.
 - [ ] Slide text is **Egyptian Arabic**; tool names and key terms stay English in **Space Mono**.
@@ -28,4 +28,4 @@ Style: **Arabic-first neo-brutalism**. Warm cream paper, near-black ink, loud ye
 - [ ] Tool logos wherever a tool is the subject.
 - [ ] Speaker notes in Egyptian Arabic.
 - [ ] Only palette colors; nothing under 24px; 4px borders and hard shadows everywhere.
-- [ ] Export the PDF to `Slides/Day N/` (PDF only).
+- [ ] Export the PDF to `Courses/<Course>/Slides/` (PDF only).

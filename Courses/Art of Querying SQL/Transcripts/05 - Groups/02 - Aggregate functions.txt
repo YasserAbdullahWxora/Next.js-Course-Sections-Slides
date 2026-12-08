@@ -1,0 +1,358 @@
+==================Section 1 (Topic introduction) ==================>
+في كل الـ lessons اللي فاتت كنا بنكتب queries
+ بتجاوب على اسئلة اجابتها موجودة جوا الـ row الواحد
+يعني مثلا كان ممكن نكتب query بتورينا الـ products اللي سعرها اكبر من 50
+اجابة سؤال هو الـ Product ده سعره اكبر من 50 ولا لأ
+موجودة ادامنا جوا الـ row الواحد
+يعني لو مسكت الـ row ده 
+وقولتله انت سعرك اكبر من الـ 50 ولا لأ
+هيقدر يقولك أيوه انا سعري اكبر من الـ 50
+كل row من دول لوحده يقدر يجاوبلنا على سؤال هو اكبر من 50 ولا لأ
+مثال تاني
+ايه المنتجات اللي موجودة In stock
+ده برضه سؤال اجابته موجودة جوا الـ row الواحد
+كل row من دول هيقدر يجاوبلي لوحده بأن الـ stock_quantity بتاعته اكبر من الصفر ولا لأ
+دول مثالين لأسئلة اجابتهم موجودة جوا الـ row الواحد
+بس في أسئلة تانية الـ row واحد ميقدرش ابدا يجاوب عليها
+زي مثلا ايه عدد الـ products اللي عندي
+مفيش اي row من اللي ادامنا دول يقدر لوحده يجاوب على السؤال ده
+لأن الاجابة مش في row واحد الاجابة في مجموعة او collection of rows
+كل الـ rows دول مع بعض مجتمعين يقدروا يجاوبوا على السؤال ده
+** try to duplicate my voice 6 times and shift them few milliseconds** 
+ويقولوا احنا 6 Products
+في أسئلة كتير تانية زي دي اجابتها برضه موجودة في مجموعة من الـ rows
+زي مثلا أيه متوسط او average اسعار الـ prodcuts
+هنا برضه محتاج مجموعة من الـ rows وبالتحديد في column الـ price علشان اوصل للـ average
+مثال اخير على الاسئلة اللي اجابتها مش موجودة في row محدد
+هو ايه سعر اغلى منتج عندي؟
+سؤال زي ده ثعباني شوية
+ لأنك ممكن تتخيل ان اجابته موجودة في row واحد عادي
+اهه الـ row ده فيه اغلى سعر
+بس في الحقيقة لأ
+الـ row ده ميقدرش يجاوبلي على سؤال هو اغلى سعر ولا لأ
+علشان اعرف اغلى سعر لازم اكون عارف اسعار كل الـ Products التانية
+اغلى سعر مش معلومة موجودة في row واحد
+اغلى سعر هو الـ maximum بتاع الليسيتة دي
+**repeated slowly**
+الـ maximum بتاع الليستة
+ومقدرش اجيب الـ maximum من غير ما يكون معايا الليستة
+وليستة هنا يعني collection of rows
+==================Section 2 (sql introduction)=========================>
+
+
+علشان نجاوب على النوع ده من الاسئلة بـ sql محتاجين نستخدم حاجة اسمها aggregate functions
+والـ aggregate function حاجة بسيطة خالص 
+عبارة عن function بتاخد collection أو مجموعة من الـ rows
+وبتعمل عليهم operation محددة هي عارفة تعملها ازاي
+وبترجع value واحدة بس
+يبقى خليك فاكر، زي اي function
+Input output
+الـ Input هو مجموعة من الـ rows
+والـ Output هو value واحدة والـ function بتبقى عارفة توصل للـ value دي ازاي
+
+
+يعني لو قولت select count(*) from products;
+و count دي عبارة عن aggregate function بتعد الـ rows
+هيطلعلي output فيه column واحد وrow واحد وفيهم عدد الـ products اللي هو 6
+
+
+==================Section 3(The 5 aggregate functions)==================>
+
+
+في ٥ aggregate functions موجودين في كل الـ databases ويعتبروا الـ standard
+في بعض الـ databases بيبقى فيهم functions تانية بس خالينا في الخمسة الأساسيين
+على الشمال عندنا table الـ products
+اللي هنستخدمه علشان نجيب منه input للـ 5 aggregate function وعلى اليمين هنشوف الـ ouput اللي هيطلع
+
+
+
+
+أول aggregate function هي avg ودي من اسمها بترجع الـ average او المتوسط بتاع مجموعة من الـ rows
+مثال مثلا لو عايز اجيب الـ average سعر الـ prdoucts
+هقول select avg(price) from products;
+الـ rows اللي في column الـ Price هنا هي الـ collection of rows اللي دخلت كـ Input للـ aggregate function
+اللي هي avg
+وaverage خدت الـ Input ده وحسبت الـ average لوحدها وطلعت النتيجة كـ Outuptu
+
+
+  
+
+
+
+تاني aggregate function هي sum
+ودي بتجمع كل الأرقام وبرتجع الناتج
+يعني مثلا لو عايز اعرف مجموع اسعار المنتجات دي
+هكتب select sum(price) from products;
+وده هيبقى الـ Output بتاعها
+  
+
+في كمان min و max 
+Min بتجيب اقل value
+وmax بتجيب اعلى value
+
+
+فعلشان اشوف سعر اغلى product عندي 
+ممكن اقول select max(price) from products;
+هيطلعلي 999.99
+وعلشان اشوف سعر ارخص product عندي
+هقول select min(price) from products
+وهيطلعلي 2.45
+
+
+واخيرا الـ function اللي اتكلمنا عنها في الاول وهي count
+فعلشان اعد الـ products كتبت select count(*) from products;
+**output -> 6**
+
+
+
+
+==========Section 4 (Aggregate functions rules) ================>
+عايزين نقول شوية ملاحظات عن الـ aggreagte functions دي
+ممكن تكون خدت بالك ان الأربعة aggregate functions الاولانين كلهم اخدوا اسم column محدد
+زي avg (price) مثلا أو
+sum(price)
+بس عند count محددناش column محدد وكتبنا count(*)
+ودي حقيقة كل الـ aggreagte functions لازم تديها column واحد 
+باستثاء count اللي ممكن تديها column واحد زي باقي الـ aggregate functions
+او تديها * اللي هي كل الـ columns
+وقد يبدو منطقي جدا اننا نستخدم count(*)
+لأننا عايزين نعد الـ rows عامة فمش لازم نستخدم column محدد
+لكن السبب الحقيقي لوجود الـ behavior المختلف ده
+هي اكيد الحاجة اللي ورا كل مختلف وغريب وغامض ومثير
+Null طبعا
+فاكر table الـ employees اللي بهدلناهم معانا في اول الـ course
+لو كتبت هنا select count(*) from employees;
+هيطلعلي 10 
+وده طبعا عدد الموظفين الصح
+طيب لو استخدمت column محدد وليكن id وعملت run للـ query
+select count(id) from employees;
+هيطلعلي 10 
+وده عدد الموظفين الصح
+بس لو استخدمت count(salary بدل id
+هلاقي طلع 8 بس
+وده راجع لأن كان في 2 موظفين الـ salary بتاعهم بـ null
+ع null بـ get ignored تماما من الـ 5 aggregate functions كلهم اللي اتكلمنا عليهم
+كأن الـ row بتاعها مش موجود
+حتى count برضه بتـ ignore null في حالة استخدام column واحد
+الاستثناء الوحيد هو count(*) اللي بتريحك من التفكير في null خالص، هي بتعد الـ rows بغض النظر عن ايه جوا
+
+
+ففمعظم الوقت هتشوف الناس بتستخدم count(*) 
+بس مفيش اي مشكلة خالص انك تستخدم column محدد بس استخدم column انت واثق ان مفيهوش nulls زي الـ primary key مثلا
+ ده طبعا لو انت قاصد تدخل nulls معاك في العد
+لأن اكيد ممكن في حالات تكون مش عايز تدخلهم
+يعني في المثال اللي فات في table الـ employees
+لو انت هدفك انك تعد الموظفين اللي عندهم salary 
+فهنا استخدامك لـ count(salary) حتى لو فيها nulls صح طبعا
+ومش بس صح ده هو اللي انت بتدورعليه واجابة 8 دي هي اللي انت عايزها
+
+
+
+
+خلاص كده احنا متفقين count ممكن تاخد column واحد او *
+والأربعة الـ aggregate functions التانيين بياخدو column واحد دايما
+بس في 2 من الـ functions عندهم طلب كمان 
+يعني لو مفيهاش اسائة ادب
+ avg و sum محتاجين ياخدوا collection of numbers او مجموعة ارقام دايما
+علشان يعرفوا يحسبوا المتوسط او المجموع
+طلباتهم مفهومة طبعا ومقبولة لأن دول functions بتعمل عمليات حسابية فلازم يكون الـ input بتاعهم ارقام
+اما باقي الـ functions فممكن ياخدوا اي حاجة عادي
+حتى الـ min و max ممكن ياخدوا text من غير اي مشكلة
+ممكن مثلا ياخدوا الـ products names كأ Input وهيطلعوا الـ minimum او الـ maximum
+والـ minimum والـ maximum بتحسب على حسب الـ lexicographical order او الترتيب الابجدي بتاع الاسماء
+يعني select min(name) from products;
+هتطلعلي اقل prdoduct في الـ lexiographical order وهو Apple اللي بتبدأ بحرف الـ A 
+و max(name) هتطلعلي T-Shirt
+
+
+
+
+
+
+==============Section 5 (Simple practice)===============>
+قبل ما نحل شوية examples تعالى نبص بصة على diagram الـ logical processing order
+علشان نعرف الـ aggregate functions بتحصل امتى بالظبط
+الـ aggreagte functions بتتكتب جوا الـ select
+وبالتالي هي ترتيبها متأخر جدا في الـ logical processing order
+تعالى ندخل على الـ examples
+
+
+
+
+**mainScreenRec**
+===============Section 6 (Distinct)=================>
+
+
+وأخيرا تعالى نحل السؤال ده
+عايز اجيب عدد الـ categories بتاعة الـ products اللي in stock
+هنقول 
+Select ومش مهم select ايه دلوقتي
+From products
+ومش محتاجين نعمل هنا join مع الـ categories table
+لأني ممكن استخدم الـ category_id
+لأن مش عايزين data معينة في table الـ categories، كل اللي عايزينه علشان نعد هو الـ category id
+والـ category_id موجود في table الـ products فممكن استخدمها علشان اعد
+بعد كده هنكتب الـ condition بتاعتنا 
+Where stock_quantity > 0;
+ونرجع للـ select
+ونكتب فيها select count(category_id)
+هنا في مشكلة طلع 5
+مع ان احنا عارفين ومتأكدين ان table الـ categories كله على بعض فيه 4 rows
+والمشكلة دي حصلت طبعا لأننا بنعد من column الـ category_id
+وممكن يبقى فيه كذا product ليهم نفس الـ category_id
+وعلشان نحل المشكلة دي نقدر نستخدم distinct جوا الـ aggregate functions
+يعني ممكن نقول select count(distinct categroy_id)
+ولو عملنا run هنلاقي طلع الـ output الصح واللي هو 3
+Distinct اللي جوا الـ aggregate function 
+بتضمن ان الـ input اللي داخل للـ function مش بيبقى فيه اي values متكررة
+يعني في المثال بتاعنا distinct هتخلي كل category_id موجودة مرة واحدة بس
+وبعد كده الـ aggregate function اللي هي count هتاخد الـ input الـ unique وهتطلع الـ output اللي احنا عايزينه
+
+
+===========Section 7 (aggregate functions multiple tables) ===========>
+
+
+طبعا نقدر نستخدم الـ aggregate functions مع كل الحاجات اللي اتعلمناها قبل كده
+يعني مثلا لو عايز اطلع average سعر الـ products اللي في category اسمها electronics
+هقول
+Select ومش مهم select أيه دلوقتي
+From products 
+وهعمل join مع table الـ categories فهقول
+Inner join categories
+        On products.category_id = categories.id
+وبعد كده هأعمل filteration للـ electronics بس فهقول
+Where categories.name = ‘Electronics’;
+
+
+  
+
+تعالى ناخد الـ query دي ونشوف الـ logical processing order
+زي ما بالنا الـ aggregate functions بتتكتب جوا الـ select
+وده يخليها بتحصل متأخر جدا according to logical processing order
+يعني الـ query اللي ادامنا دي steps اللي بتحصل فيها هتبقى بالترتيب التالي
+1 هنجيب table الـ prdocuts
+وهنعمله inner join مع table الـ categories
+الـ inner join 2 steps
+Cartesian product كله مع كله
+بعد كده qualification بناء على الـ condition اللي معانا
+هيبتقى بس الـ 6 rows دول
+هندخلهم على الـ where clause
+اللي هتسيب بس الـ rows اللي category name بتاعتها بـ Electronics
+وبعد كده هنوصل لآخر خطوة وهي الـ select
+واللي فيها الـ aggregate function
+اللي هتاخد الـ multiple rows دي وهتطلع single value
+هنا هتاخد كل الـ prices بتاعة الـ rows الموجودة اللي هي بتاعة الـ electronics وهتطلع الـ average بتاع سعرهم
+وبكده نبقى جبنا average الـ electronic products
+
+
+===========Section 8 (summary)===========>
+اتكلمنا في Points كتير الـ lesson ده فخلينا نعملهم summary سريع
+* بعض الاسئلة اجابتها مش في row واحد بل في مجموعة من الـ rows وعلشان اوصل لاجابات الاسئلة دي هنستخدم الـ aggregate functions على مجموعة الـ rows دي
+* في 5 aggreagte function اساسيين
+* Avg, sum, min, max, count
+* الأربعة aggregate functions الاولانين بياخدوا Input من column واحد
+* و count ممكن تاخد Input من column واحد او من كل الـ columns في حالة استخدام count*
+* Avg, sum لازم ياخدوا ارقام كـ input علشان يعرفوا يحسبوا الـ Output
+* والـ 5 aggreagte functions بيتعاملو مع null كأنها مش موجودة بإستثناء بس count(*)
+* وممكن تستخدم distinct جوا الـ aggregate functinos وده بيضمن ان الـ input اللي داخل للـ function هيبقى Unique
+* وأخيرا الـ aggregate function بتتكتب جوا الـ select فبتحصل متأخر according to logical processing order
+
+
+Products table  
+
+
+Employees table
+  
+
+
+
+The End of video material
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Queries for documnetation purposes
+-- get the total sales amount
+select sum(total_amount) as "Total Sales"
+from orders;
+-- get the price of the cheapest Delivered order
+select min(total_amount)
+from orders
+where status = 'Delivered';
+-- get the date of the last order done by user whose id is 3
+select max(order_date)
+from orders
+where user_id = 3
+-- get the average product price without using avg() function
+-- [1,2,3] -> avg -> (1+2+3)/3 = 2
+select sum(price)/count(price) avg
+from products;
+-- get the number of fulfilled orders
+-- fulfilled orders are orders that are shipped or delivered
+select count(id)
+from orders
+where status in ('Delivered', 'Shipped');
+select max(name)
+from products;
+-- Report the categories of in stock products
+select count(category_id)
+from products
+where stock_quantity >0;
+-- get the average price of electronic products
+select avg(price)
+from products
+inner join categories
+        on products.category_id = categories.id
+where categories.name = 'Electronics';

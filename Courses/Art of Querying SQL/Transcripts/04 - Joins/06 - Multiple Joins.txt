@@ -1,0 +1,198 @@
+كل الأمثلة اللي فاتت كنا بنعمل join بين 2 tables
+بس لو عايزين مثلا الـ orders والـ users اللي عملوها والـ Order_items اللي في الـ orders دي
+هنا احنا عايزين data موجودة في ٣ tables
+الـ users والـ Orders والـ Order_itemsr
+
+
+users
+	* Id
+* First_name
+* Last_name
+* Email
+* City
+* 	
+
+فهنتعامل مع الموضوع ده ازاي؟
+عادي خالص هنعمل join بين الـ 2 tables
+والـ output بتاع الـjoin هيتعمله join مع الـ table التالت
+وببتكتب بالطريقة دي
+ select * from orders
+Inner join users
+        On orders.user_id = users.id
+وبعد كده هنعمل الـ join التانية فهنقول
+ inner join order_items 
+        On orders.id = order_items.order_id;
+
+
+
+
+وده هيبقى الـ output بتاعها
+وطبعا بنفس الطريقة تقدر تعمل join بين 4 tables أو 5 أو اي عدد تحبه
+يعني ممكن نعمل كمان join مع الـ products اللي في الـ order_items
+وهيبقى الـ Output بتاعها كده
+حاسس كده حاسس انك عايز تعمل join كمان مع الـ categories بتاعة الـ products
+والله العظيم ما هي راجعة، احنا هنخسر بعض علشان حتة join
+زود كمان ولا يهمك
+=============Section 2 =============
+بس بم ان بقى عندنا اكتر من join
+فمحتاجين نتعلم مهارة جديدة، وهي مهارة التدوير على المعلومة وسط كل الـ tables دي
+يعني لو قولتلك مثلا انا عايز الـ categories و الـ products بتاعتهم
+ده موضوع سهل يبقى هعمل join بين ٢ tables بس الـ categories و الـ products
+بس لو قولتلك عايز الـ categories و الـ orders اللي اطلبت للـ categories دي
+هنا انت محتاج تاخد مواصلة من table الـ categories تنزلك عند الـ orders
+هنبدأ بالـ categories و هنعمل join مع الـ products و الـ order items و الـ orders
+نفس الكلام مثلا لو عايزين الـ users و الـ products اللي بيشتروها
+فهتبدأ بالـ users وتعمل join مع الـ orders و بعد كده الـ order items لحد ما توصل للـ products
+فمهم جدا يبقى ادامك الـ schema بالشكل ده بحيث تقدر تحدد انت هتوصل للمعلومة اللي انت عايزها ازاي
+ومهم برضه تبقى مركز على الـ columns لأن هما اللي فيهم المعلومة في الآخر
+يعني لو قولتلك مثلا هات الـ users first name و last name والـ product id بتاع الـ products اللي بيشروها
+هنا انت محتاج تعمل join بين الـ users و الـ orders والـ order_items بس
+لأن معلومة الـ product id موجودة في الـ order_items table فملاهاش لازمة تروح تجيبها من table الـ products
+بس لو عايزين الـ product name كمان يبقى ساعتها لازم نعمل join مع table الـ products كمان
+ومثال تاني لو عايز مثلا تتابع مبيعات الـ products ففي معلومات كتيرة موجودة ادامك في table الـ order items
+ممكن تعتمد عليها
+بس لو عايز مثلا معلومة زي تاريخ الـ order فدي مش موجودة في الـ order items
+فساعتها انت لازم تعمل join مع الـ orders علشان توصل للمعلومة دي
+اعتقد الفكرة وصلت، تعالى ندخل على النقطة اللي بعدها
+=============Section 3 =============
+
+
+بم ان برضه بقى في اكتر من join
+ففي سؤال مهم هنا بيطرح نفسه هل ترتيب الـ joins بيفرق
+يعني لو كتبنا الـ query بالطريقة دي تفرق عن لو كتبنا الـ query بالطريقة دي
+** الطريقة الاولى**
+ select * from orders
+Inner join users
+        On orders.user_id = users.id
+ inner join order_items 
+        On orders.id = order_items.user_id;
+**الطريقة التانية**
+
+
+ select * from orders
+ inner join order_items 
+        On orders.id = order_items.user_id;
+Inner join users
+        On orders.user_id = users.id;
+(Big1⨝Big2) ⨝ small
+
+
+
+
+
+
+Does order matter?
+	Inner join
+	Outer join
+	* outupt : doesn’t matter
+* Performance: doesn’t matter
+	NO NO NO
+	
+
+
+
+
+
+في الـ inner join الـ Output مش هيفرق
+لأن زي ما قولنا قبل كده الـ Inner join هي عبارة عن intersection بين 2 sets او tables
+ومفيش فرق خالص لو عملت الـ intersection بين A و B بعد كده عملت intersection مع C
+او لو عملت Intersection بين A و C بعد كده عملت intersection مع B
+زي ما هو ادامك الـ Output واحد في المثالين
+خلاص احنا متفقين ان ترتيب الـ Joins مش هيفرق في الـ output بس ممكن حد يقول انها هتفرق في الـ Performance
+يعني لو تخيلنا ان A و B tables كبيرة وعملتلهم Intersectin مع C اللي هو table صغير
+ده ممكن يكون أبطأ من لو عملت Intersection بين A و C بعد كده عملت Intersection مع B
+رغم ان الكلام ده صح، بس انت مش محتاج تشغل بالك بيه خالص
+فاكر الـ Optimizer اللي اتكلمنا عنه في اول lesson عن الـ logical processing order
+أللي كان بيعمل Plan الـ execution على مزاجه
+اهو ده بياخد ترتيب الـ Joins أللي انت كاتبه ومع كامل احترامي ليك وللـ Joins بتاعتك بيروح رميها في الزبالة
+وبيحدد هو ترتيب الـ Joins من وجهة نظره من حيث الـ Performance
+فنقدر نقول ان مفيش علاقة ما بين ترتيب كتابتك للـ Joins في الـ queries والترتيب اللي هيحصل بيه الـ execution
+فكده في الـ inner join الترتيب لا بيفرق في Output ولا في performance
+
+
+select * from orders
+Left join users
+        On orders.user_id = users.id
+ Left join order_items 
+        On orders.id = order_items.user_id;
+**الطريقة التانية**
+
+
+ select * from orders
+ leftjoin order_items 
+        On orders.id = order_items.user_id;
+Left join users
+        On orders.user_id = users.id;
+بس الـ outer join طبعا مختلفة تماما عن كده
+الـ left outer join مثلا كانت بتعمل preservation للـ table اللي على الشمال أو اللي قبلها
+فلو بدلت أي حاجة هتـ Preserve table تاني خالص وهيطلع output مختلف تماما
+
+
+=============Section 4 =============
+
+
+
+
+تعالى ندخل على حاجة من اكتر الحاجات اللي بتلخبط الناس في sql
+مديرك طلب منك انت وزميلك حكيم انكم تجيبوا كل الـ users بالـ orders بتاعتهم والـ order_items اللي في الـ orders
+طبعا كل الـ users دي معناها سواء عملوا Orders ولا لأ
+فروحت انت كتبت
+Select *
+From users
+Left join orders
+        On users.id = orders.user_id
+Inner join order_items
+        On orders.id = order_items.order_id;
+
+
+بس حكيم كتب
+Select *
+From users
+Left join orders
+        On users.id = orders.user_id
+Left join order_items
+        On orders.id = order_items.order_id
+انت استخدمت left join بين الـ users والـ orders علشان تجيب كل الـ users زي ما المدير قال
+بس استخدمت inner join بين الـ orders والـ order_items
+حكيم عمل زيك في اول join بس عمل التانية left join
+تفتكر مين فيكم اللي صح؟
+تعالى نـ run الـ 2 queries ونشوف
+هنبدأ بـ query حكيم، نعمل run
+الـ output شكله صح كل الـ users موجودين وادامهم الـ orders والـ order items
+طب تعالى نجرب الـ query بتاعتك
+شكلها غلط 3 users بس اللي طالعين محمد ورنا وعمرو
+والـ Users أللي ماعملهوش Orders مش طالعين
+كده 2 -0 لحكيم، تاني مرة يكسبك خلي بالك
+بس برضه ايه اللي غلط في الـ query بتاعتك
+الغلط وهو غلط مشهور جدا هو استخدام inner join بعد الـ Outer join
+تعالى نـ comment الحتة دي من الـ query ونشوف الـ output بتاع الـ join الاولانية
+كلام لذيذ جدا حصل Preservation للـ users عادي حتى لو ماعندهمش Orders
+طيب لو رجعنا join التانية ايه اللي هيحصل
+الـ Output بتاع الـ join الاولانية اللي ادامنا دلوقتي
+هيتعمله inner join مع table الـ Order_items والـ condition 
+On orders.id = order_items.order_id
+بس زي ما انت شايف الـ rows اللي اتعملها Preservation الـ orders.id اللي فيها بـ Null
+وبالتالي مش هيعدي من الـ qualifcation step
+فاكر اللمبة الصفرا
+فالـ Preservation اللي انت عملته في الـ Outer join ألاولانية بوظته بالـ inner join التانية
+
+
+Select *
+From users
+Left join orders
+        On users.id = orders.user_id
+Inner join order_items
+        On orders.id = order_items.order_id;
+
+
+واعرفها قاعدة اي query فيها inner join بعد الـ Outer join فهي غلط
+لو في واحدة Outer join يبقى لازم كل اللي بعدها يبقوا Outer join علشان تـ preserve الـ table اللي معاك
+
+
+واستخدام inner join بعد الـ Outer join حاجة مالهاش اي معنى
+الموضوع عامل كأنك جبت filter فتحاته واسعة
+وحطيت بعديه filter فتحاته ضيقة
+ففي الآخر مش هيعدي غير اللي هيعدي من الفتحات الضيقة
+فيتخلي الاتنين فتحاتهم واسعة بأنك تستخدم left join 
+او تخلي الاتنين فتحاتهم ضيقة بأنك تستخدم Inner join
+على حسب الـ Output المطلوب

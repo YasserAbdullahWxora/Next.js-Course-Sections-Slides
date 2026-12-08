@@ -1,6 +1,6 @@
 # Slide templates
 
-Reference: the Day 0 deck (artifact https://claude.ai/artifact/RQ8seQuVFepjWZxx1FNcVm, PDF in `Slides/Day 0/`).
+Reference: the Day 0 deck (artifact https://claude.ai/artifact/RQ8seQuVFepjWZxx1FNcVm, PDF in `Courses/Next.js 11 Days/Slides/`).
 
 ## 1. Cover (`cover`) — dark
 - Label plate top-left, `DAY 0N` top-right.

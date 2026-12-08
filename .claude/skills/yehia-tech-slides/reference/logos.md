@@ -22,6 +22,11 @@ Simple Icons (CC0) marks live in `assets/logos/<slug>.svg`. Draw them inline wit
 | Git | `git` | `#F05032` | cream |
 | GoDaddy | `godaddy` | `#1BB8B8` | cream |
 | Docker | `docker` | `#2496ED` | cream |
+| PostgreSQL | `postgresql` | `#4169E1` | cream |
+| DBeaver | `dbeaver` | `#382923` | cream |
+| Redis | `redis` | `#DC382D` | cream |
+| MySQL | `mysql` | `#4479A1` | cream |
+| SQLite | `sqlite` | `#003B57` | cream |
 
 **A new tool:** download `https://cdn.jsdelivr.net/npm/simple-icons@11.14.0/icons/<slug>.svg` into `assets/logos/`, then add a row here. Tools without a Simple Icons mark (Lovable, v0, …) get a mono text tile instead.
 

@@ -1,0 +1,249 @@
+بعد ما خلصنا الـ cross join والـ inner join
+تعالى ندخل على الـ outer join
+لو قولتلك طلعلي كل الـ users و الـ Orders بتاعتهم
+وحط مليون خط تحت كل الـ users
+ممكن تقول تعالى نعمل Inner join بينهم
+وهنكتب select * from users inner join
+Orders where users.id = orders.user_id;
+وده الـ output أللي هيطلع
+بس في مشكلة صغيرة هنا الـ rows اللي طالعة بتاعة 3 users بس
+مع ان احنا عارفين ومتأكدين ان في 5 users في الـ database
+
+
+
+
+وماطلعوش ليه؟ لأن الـ inner join بتطلع الـ intersection بس، والـ users دول مش في الـ intersection
+او في رواية اخرى الـ users دول ماعملوش ولا Order
+وده شئ منطقي جدا، اكيد في users في اي ecommerce website لسه ماعملوش ولا Order
+بس مش هو ده اللي احنا عايزينه
+احنا كنا عايزين كل الـ users بغض النظر بقى عاملين orders ولا لأ
+وهنا ييجي دور الـ outer join اللي بتعمل اللي بتعمله الـ inner join عادي اللي هو يعني joining matching rows و فوق ده بـتـ include الـ rows اللي مالهاش match في واحد من الـ tables اللي في الـ join او حتى في الـ 2 tables
+يعني في المثال بتاعنا هتدينا كل الـ users بغض النظر عمالين orders ولا لأ
+والـ users أللي عاملين Orders هيبان ادامهم الـ orders بتاعتهم
+يعني لو جربنا نكتب الـ query دي
+هنلاقي ده الـ output
+واخد بالك ان كل الـ users موجودة حتى اللي ما عملوش ولا order
+طالعين برضه بس الـ columns بتاعة الـ order في nulls
+
+
+select * from x left outer join y on x.id = y.id;
+شفنا شكل الـ Outer join والـ Output بتاعها
+بس تعالى نفهمها اكتر بأننا نعرف الـ logical steps بتاعتها
+وهنستخدم برضه tables من column واحد للتبسيط
+زي ما قولنا قبل كده اول خطوة في أي join هي الـ Cartesian product
+والـ Cartesian product بين الـ 2 tables دول هيبقى كده
+ندخل على تاني خطوة وهي كانت موجودة برضه في الـ inner join
+وهي الـ qualification step
+الـ rows بس اللي بتحقق الـ condition هي اللي هتعيش والباقي هنودعه
+حتى هذه اللحظة الـ steps هي هي زي الـ inner join
+بس الـ outer join بتعمل خطوة كمان وهي خطوة الـ preservation
+الـ preservation هي الخطوة اللي بتـ include الـ rows اللي مالهاش match من الـ table اللي معمله preservation
+لو إنت عايز تـ Include الـ rows بتاعة الـ table الأول اللي هو قبل او على شمال الـ join فبتقول left outer join
+فهنا لو عملنا x left outer join y on x.id = y.id
+هيبقى ده الـ output فيه كل columns X
+واللي مالهوش match ادامه null
+
+
+
+
+ولو عايز تـ Include الـ rows بتاعة الـ table التأني اللي هو بعد او على يمين الـ Join فبتقول right outer join
+فهنعمل x right outer join y on x.id = y.id;
+هيبقى ده الـ Output فيه كل columns B
+واللي مالهوش match برضه ادمه null
+
+
+
+
+ولو عايز تـ Include الاتنين بتستخدم full outer join
+فهنعمل x full outer join y on x.id = y.id;
+وهيبقى ده الـ Output في كل columns A وكل Columns B
+وكالعادة اللي مالهوش match ادامه null
+
+
+
+
+
+
+
+
+
+
+select * from x left join y on x.id = y.id;
+select * from x right join y x.id = y.id;
+وممكن بدل ما نكتب left outer join نكتب left join على طول
+ونفس الكلام في الـ right outer join و الـ full outer join
+هيبقوا right join و full join
+
+
+فلو افتكرنا سريعا كل اختصارات الـ join هيبقى معانا التلاتة اللي لس قايلنهم دلوقتي
+Left outer join -> left join
+//
+Inner join -> join
+ومعاهم كمان join اللي معناها inner join
+
+
+
+
+عملنا تخيل قبل كده للـ inner join ان هو الحتة دي
+الـ intersection بين الـ 2 circles دول
+ولو عايزين نتخيل الـ left join بنفس الطريقة
+هيبقى شكله كده
+هتاخد بالك ان الـ x كلها colored يعني كلها معانا في الـ output
+وممكن نقسمها لحتتين اول حتة اللي في الـ intersection 
+الـ intersection بيمثل الـ rows اللي عدوا الـ qualifying condition 
+او يعني كان ليهم match في table y
+والحتة اللي على الشمال بقى، بتمثل الـ rows اللي اتعملها reservation
+أو الـ rows اللي في table x اللي ماكانش ليهم match
+
+
+وزيها الـ right outer join
+اللي ممكن نرسمها كده
+الـ intersection هو هو عادي بس هنا الـ preservation حصل الناحية التانية أو لـ table y
+اللي هم هنا لونهم اصفر
+
+
+تعالى نلعب لعبة خفيفة مع بعض
+هنكتب query ونشوف الـ Output ونستنتج ليه الـ output ده طلع
+
+
+
+
+
+
+
+
+
+
+عايزين نجيب كل الـ roles اللي عندنا والـ users اللي عندهم الـ roles دي
+تعالى ندخل على الاسئلة الثعبانية
+إيه ممكن يكون الـ output بتاع الـ query دي
+Select * 
+from users 
+left join orders
+        on users.id = orders.user_id
+and Orders.id is not null;
+
+
+User 1 -> order 1 Qualifying condition
+use 2 -> null where 
+
+
+1. Cartesian product
+2. qualification
+3. preservation
+4. after the join (where, select)
+هل and orders.id is not null 
+هتسيب بس الـ users اللي عاملين Orders
+وهتـ exculde كل الـ users اللي ما عملوش Orders
+وهتخلي output الـ query كأنه inner join مع اننا مستخدمين left join
+اهو الاستعجال ده هو اللي بيوقعنا في غلطات
+تعالى نفكر بالـ logical processing order لحد ما نوصل للحل
+1. أول خطوة هي الـ Cartesian product 
+كله مع كله كل الـ users مع كل الـ orders
+2. بعد كده الـ qualification step
+اللي بتختار الـ rows اللي هتكمل معانا بناء على الـ condition اللي موجودة
+هنا عندنا 2 conditions الـ users.id = orders.user_id 
+ودي الـ condition اللي متعودين عليها وبتفلتر كل الـ non matching rows
+وبتسيب بس الـ rows اللي ليهم نفس الـ user id
+و الـ condition التانية هنا orders.id is not null
+في الحقيقة مالهاش تأثير اوي لأن مفيش ولا order id بـ null
+لأن احنا لسه في الـ qualification step
+3. بعد كده هندخل على خطوة الـ preservation واللي هنـ preserve فيه باقي rows table الـ users
+وهنا هيبقى فيه rows الـ orders.id فيها بـ null بس ده حصل بعد الـ filteration وخلاص احنا خلصنا
+وده هيبقى شكل الـ output النهائي
+Left join عادية و الـ second condition في الـ qualification step ملهاش اي تأثير
+
+
+بس لو غيرنا حاجة صغيرة في الـ query وشلنا الـ condition التانية من on
+وخلينا في where بعد الـ join
+هنا تفتكر الـ output هيبقى عامل ازاي
+هسيبك ٣ ثواني تفكر
+
+
+صح هنا الـ output هيبقى زي الـ inner join
+لأن according to logical processing order
+الـ where هتحصل بعد الـ join
+فبعد ما الـ left outer join تخلص كل الـ steps بتاعتها بم فيهم الـ preservation
+هندخل على الـ where اللي هتستبعد الـ rows اللي مش بتحقق الـ condition
+فأي row هنا الـ users.id بتاعه بـ null هنستبعده
+ويتبقالنا Output زي الـ Inner join
+
+
+أخيرا تعالى نلخص كل أنواع الـ joins والـ steps اللي في كل واحدة فيهم
+أول نوع هو الـ cross join وعبارة عن خطوة واحدة هي الـ Cartesian product
+تاني نوع هو الـ inner join وده اهمهم وأكثرهم استخداما وبيحتاج لـ qualifying condition
+وبيحصل فيه خطوتين الـ Cartesian product و الـ qualification step اللي بنختار فيها الـ rows اللي بتحقق الـ condition دي
+ثالث نوع هو الـ outer join وبرضه فيه qualifying condition
+وفيه ٣ خطوات بنبدأ بالـ cartesian product بعد كده الـ qualification step وبعد كده الـ preservation step
+اللي بنرجع فيها الـ rows اللي مالهاش match وممكن نرجع من الـ table اللي على الشمال بـ left join او اللي على اليمين بالـ right join أو من على الاتنين بالـ full join
+
+
+وومكن نرسم الموضوع بشكل تاني
+عندنا ٣ خطوات cartesian product, qualification, preservation
+لوعملنا اول خطوة ووقفنا يبقى ده cross join
+ولو كملنا لحد الـ qualification ووقفنا يبقى inner join
+ولو كملنا للآخر اللي هو الـ preservation يبقى outer join
+
+
+cross.          Inner                 Outer
+
+
+cartes.            Qualification.             Preservation
+—|———>————|
+    |.                           | 
+cross.                       Inner
+
+
+
+
+Users table
+  
+
+Orders table
+  
+
+
+
+A: using and
+1. Cartesian product (6-8 rows of them)
+  
+
+2. Qualification
+          
+3. Preservation
+
+
+  
+
+
+
+Query with output
+
+
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ B. Using Where (Starts from the preservation step)
+1. Preservation
+  
+
+2. Where clause

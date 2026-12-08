@@ -1,0 +1,6 @@
+joins joins joins joins joins
+[غير واضح] من الناس بتحب SQL لحد ما توصل للـ joins
+بس احنا في الـ chapter ده هنحلّلك مشكلة الـ joins forever
+هنتعرف على أنواعها وعلى الـ logical processing order اللي بيحصل في كل نوع فيها
+بحيث انك تبقى فاهم بالظبط ايه اللي بيحصل في الـ joins
+يلا بينا

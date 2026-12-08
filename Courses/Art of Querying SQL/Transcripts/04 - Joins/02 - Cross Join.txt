@@ -1,0 +1,195 @@
+لو احنا عايزين نطلع كل الـ Products و الـ categories بتاعتهم
+يعني عايزين شكل الـ Output يبقى كده
+كل Product وجنبه data الـ category بتاعته
+في مشكلة اول مرة تقابلنا وهي ان الـ data دي مش موجودة في table واحد
+دي موجودة في 2 tables الـ products و الـ categories
+وعلشان نوصل للي احنا عايزينه لازم هنعمل join بين الـ 2 tables 
+Join كلمة جديدة مش كده
+Join هي الـ keyword اللي بتخلينا نقدر نـ query اكتر من table
+وفي انواع للـ joins  زي الـ corss join و الـ inner join والـ Outer join
+هنتكلم عنهم كلهم وايه الـ steps اللي بتحصل جوا كل نوع فيهم
+وطبعا الـ steps دي هتبقى according to logical processing order
+
+
+اي join ايًا كان نوعها بيبدأ بحاجة اسمها الـ cartesian product
+الـ cartesian product دي كلمة fancy اوي ومعناها كله مع كله
+احسن مثال تفهم بيه الـ cartesian product هو الدولاب بتاعك
+لو عندك بنطلونين و3 قمصان
+الـ cartesian product بين البنطلونات والقمصان هو كل الاطقم اللي ممكن تلبسها
+ممكن تثبت اول بنطلون وتلبس عليه اي قميص من الـ 3 
+او تلبس البنطلون التاني وعليه برضه اي قميص من الـ 3
+ولو ركزنا هناخد بالنا ان عدد الاطقم اللي ممكن تلبسها هو 6
+اللي هو 2 * 3 عدد البنطلونات * عدد القمصان
+يعني لو حولنا بس الـ icons لـ  و rows proper tables
+ده هيبقى شكل الـ cartesian product
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+shirts
+	White shirt
+	Black shirt
+	Red shirt
+	
+
+pants
+	Blue jeans
+	White jeans
+	
+
+
+
+Cartesian produc -> pants× shirts
+	White shirt
+	Blue jeans
+	Black shirt
+	Blue jeans
+	Red shirt
+	Blue jeans
+	White shirt
+	White jeans
+	Black shirt
+	White jeans
+	Red shirt
+	White jeans
+	
+
+والـ cartesian Product هو الخطوة الاولى والوحيدة للـ cross join
+علشان كده ممكن ممكن نعتبرهم نفس الحاجة
+يعني select * from products cross join categories;
+هتورينا الـ cartesian product بين الـ products و الـ categories
+**transition**
+ممكن تكون بتسأل نفسك دلوقتي هو انا هستفيد ايه بالـ cross join ده
+هو عملي join بين الـ tables فعلا بس ما وصلنيش خالص للـ Output أللي كنا عايزينه في الأول و ما أدنيش معلومة مفيدة اوي
+ده بيوريني كل الاحتمالات الممكنة بس
+في الحقيقة الـ cross join مش مفيد اوي فعلا ونادرا لما هتستخدمه او هتشوفه
+بس فايدته الاساسية انه بيعرفك على الـ cartesian product
+والـ cartesian product مهم طبعا لأنه زي ما قولنا هو اول خطوة في كل انواع الـ joins
+اللي هنشوفها في الـ videos اللي جايه
+
+
+
+
+بس تعالى دلوقتي نجرب الكلام ده
+
+
+
+
+خالينا نعمل cross join بين table الـ products 
+بس قبل ما نشوف انواع Joins التانية
+خالينا نعدي على نقطتين بسرعة
+*****
+
+
+Select with multiple tables
+Table aliasing
+
+
+
+
+Categories Table
+category_id
+	category_name
+	1
+	Electronics
+	2
+	Clothing
+	Products Table
+product_id
+	name
+	price
+	stock_quantity
+	category_id
+	1
+	Smartphone
+	699.99
+	50
+	1
+	2
+	T-Shirt
+	19.99
+	100
+	2
+	3
+	Laptop
+	999.99
+	30
+	1
+	
+
+
+
+product_id
+	name
+	price
+	category_name
+	1
+	Smartphone
+	699.99
+	Electronics
+	3
+	Laptop
+	999.99
+	Electronics
+	2
+	T-Shirt
+	19.99
+	Clothing
+	
+
+Products table
+  
+
+Categories table
+  
+
+Join output
+  
+
+
+
+Cross join:
+1. Cartesian product
+
+
+Inner join:
+1. Cartesan product
+2. Qualification step
+Outer join:
+1. Cartesian product
+2. Qualification step
+3. Preservation

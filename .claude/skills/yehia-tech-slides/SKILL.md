@@ -88,9 +88,9 @@ The docstrings in `slidekit.py` give every parameter.
 
 ## Project preset: Next.js 11 Days (wazifa.app)
 
-- Sources: `5- Next.js 11 Days/Day N/*.txt`.
+- Sources: `Courses/Next.js 11 Days/Transcripts/Day N/*.txt`.
 - Labels: as in `example_deck.py`.
 - Artifact title: `Next.js 11 Days — Day N: <theme>`.
-- The PDF goes to `Slides/Day N/Day N - <theme>.pdf`, and nothing else goes in `Slides/`.
+- The PDF goes to `Courses/Next.js 11 Days/Slides/Day N - <theme>.pdf`, and nothing else goes in `Slides/`.
 - Each recap carries that day's yehia.tech quiz link when the user gives one.
 - Repo link when needed: https://github.com/yaya1426/job-board.

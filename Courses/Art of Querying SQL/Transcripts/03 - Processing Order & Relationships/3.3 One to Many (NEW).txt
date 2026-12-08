@@ -1,0 +1,28 @@
+اول relationship هنبدأ بيها النهاردة هي الـ one to many relationship، لانها اهم واحدة فيهم واشهرهم على الاطلاق
+تعالى نرجع لـ table الـ employees بتاعنا ونشوف ايه علاقته بـ table تاني اسمه departments
+الـ employee اكيد شغال في department معين
+والـ department شغال فيه كذا employee
+يعني عمرو مثلا ممكن يبقى شغال في الـ IT department
+و department الـ IT ممكن يبقى شغال فيه عمرو ومريم ومحمود
+يعني لو بصيت للـ relationship دي من ناحية الـ department هقول ان الـ one department has many employees
+ولو بصيت من ناحية الـ employee هقول ان الـ one employee بيـ belong لـ one department
+ومن هنا يكون وضح اسم one to many جه منين
+بس لازم تاخد بالك من حتة مهمة جدا، وهي ان الـ employee الواحد بيـ belong to one department
+يعني ماينفعش يكون شغال في اكتر من department
+ماينفعش عمرو يبقى في الـ IT والـ HR في نفس الوقت
+ولو لا قدر الله ده موجود في شركة ما في مكان ما، فده مش one to many relationship
+دي حاجة تانية لسه هنتكلم عليها
+تعالى نشوف مثال تاني للـ one to many relationship
+لو دخلت على اي website عربيات، هتلاقي فيه شركات او brands زي هيونداي ومرسيدس و BMW
+ولو دوست على اي واحدة من الشركات دي هتلاقي تحتيها عربيات او models معينة
+زي تحت BMW مثلا فيه الـ 320 والـ 520 والـ 720
+فهنا اكيد طبعا في one to many relationship بين الـ brands والـ models
+واخيرا تعالى نشوف شكل الـ relationship دي بتبقى عاملة ازاي في الـ tables
+هنا في table الـ departments كل row بيمثل department محدد، وليه id
+يعني مثلا الـ marketing الـ id بتاعها 3
+وفي table الـ employees هنبقى محتاجين column زيادة، وليكن اسمه department_id
+ولو عايز اقول ان احمد خضر اللي في table الـ employees شغال في الـ marketing
+هاجي عند الـ department_id في الـ row بتاعه واكتب 3
+وكذلك مع كل الموظفين، كل واحد قدامه الـ id بتاع الـ department بتاعه
+وده هيبقى الشكل النهائي للـ one to many relationship اللي بين الـ departments والـ employees
+ولو قدامك الـ two tables دول بس، تقدر [غير واضح] الـ relationship ما بين الـ departments والـ employees

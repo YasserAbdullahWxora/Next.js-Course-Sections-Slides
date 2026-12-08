@@ -2,9 +2,9 @@
 
 ## Sources
 
-1. `5- Next.js 11 Days/Day N/*.txt`: the lecture transcripts (Egyptian Arabic). Main source of truth.
+1. `Courses/<Course>/Transcripts/…/*.txt`: the lecture transcripts (Egyptian Arabic). Main source of truth.
    Ignore the `_AUDIO.txt` duplicates unless the plain `.txt` is missing or broken.
-2. `Refrences/*.pdf`: the visual style reference (Yehia Tech lesson resources). Copy their look, not their topic.
+2. `References/*.pdf`: the visual style reference (Yehia Tech lesson resources). Copy their look, not their topic.
 3. Never invent facts, numbers or tools that the lecture didn't mention.
 
 ## Condensing
@@ -38,4 +38,4 @@
 ## Output
 
 - One Slides artifact per day, titled `Next.js 11 Days — Day N: <theme>`.
-- A PDF export saved to `Slides/Day N/Day N - <theme>.pdf` (PDF only, no HTML/JSON files).
+- A PDF export saved to `Courses/<Course>/Slides/<Deck name>.pdf` (PDF only, no HTML/JSON files).

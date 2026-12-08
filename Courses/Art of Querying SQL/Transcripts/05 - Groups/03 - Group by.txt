@@ -1,0 +1,574 @@
+=====================Section1 (Topic Introduction)====================>
+في صباح يوم مشمس
+صحي المدير الفني لمنتخب مصر
+بيسأل سؤال واحد، وهو ؟
+انا عندي كام لعيب من كل فريق
+جمع اللعيبة في أوضة اللبس
+وقسمهم لـ groups على حسب الفريق اللي بيلعبوا فيه
+وبدأ يعد كل group لوحده
+وكتب عنده في الورقة
+الأهلي 5
+الزمالك 3
+والاسماعيلي 2
+اللي عمله المدير الفني ده احنا لحد دلوقتي ما نعرفش نعمل زيه
+
+
+يعني الـ lesson اللي فات قدرنا نستخدم الـ aggregate functions علشان 
+نقدر نعد الـ products 
+بس دي كانت بتشتغل على الـ table كله
+**count(*)**
+مش زي اللي عمله المدير الفني
+اللي قدر يقسم اللعيبة لـ groups ويعد كل group لوحده
+
+
+
+
+مثال تاني علشان الموضوع يبان اكتر
+احنا قدرنا نجيب average اسعار الـ products اللي في الـ electronics category
+بالـ query دي
+**logical processing order query**
+** where categories.name = ‘Books’; **
+ولو عايزين مثلا اللي في الـ books category هنغير الـ condition اللي جوا where 
+وهنخليها books بدل electronics
+ولو عايزين الـ clothing فهنعمل نفس الكلام بالظبط
+بس ماذا لو طلبت منك طلب اصعب شوية
+انا عايز average price الـ products بتاعة كل الـ categories مرة واحدة 
+يعني الـ output يبقى طالع كده
+اسم الـ category وجنبه average price products اللي في الـ category دي  
+Table 3
+
+
+ماذا لو في طريقة معينة ممكن تاخد table زي ده
+وتقسمه لـ groups بحيث ان كل category يبقى ادامها اسعار الـ products اللي فيها
+**table1 —group by (categories.name) —> table2 —--avg(price) —--> table3(output)**
+  
+
+
+
+وممكن بعديها في الـ select استخدم الـ aggregate function زي avg 
+تاخد الاسعار اللي في كل group وتحسب الـ average بتاعهم
+وتطلعلنا الـ output اللي احنا عايزينه
+دي تبقى حاجة جامدة جدا
+الحاجة الجامدة جدا دي موجودة في sql واسمها group by
+
+
+================Section2 (Sql introduction)======================>
+
+
+تعالى نفهمها بأننا نعمل نفس اللي عمله المدير الفني بالظبط
+الـ table ده اسمه players وفيه اسماء اللعيبة والفرق اللي بيلعبوا فيها
+
+
+team
+	player
+	Ahly
+
+
+	Aboutrieka
+	
+
+	
+
+	zamalek
+
+
+
+
+	
+
+	
+
+	
+
+10 rows                                                        3 rows
+
+
+** select team, count(player)
+From players
+Group by team;
+**
+وعايزين نوصل لعدد اللعيبة في كل فريق
+تعالى نكتب الـ query اللي هتوصلنا لده
+هنقول select ومش مهم select ايه دلوقتي
+from players 
+وهنقسم الـ table بتاعنا لـ groups بحيث كل فريق يبقى group
+الـ keyword في sql اللي بتخلينا نقدر نحول الـ table لـ groups زي ما قولنا
+هي group by
+وبتقول بعد group by اسم الـ column اللي هنـ group بيه
+هنا هنعمل group by الـ team
+مجرد ما تستخدم group by column معين
+كل الـ rows اللي ليهم نفس الـ value في الـ column ده بيكونوا group مع بعض
+هنا مثلا كل اللعيبة اللي في الاهلي هيعملوا group واللي في الزمالك group وهكذا
+وهنا بقى ييجي دور الـ aggregate function اللي هي هنا count)player
+فممكن نـ Update الـ select ونخليها select team, count(palyer)
+الـ count هتاخد الـ Players اللي في كل group وهتعدهم وتطلعلي عددهم
+ويبقى معايا في الآخر الـ Output اللي احنا عايزنه
+
+
+اهم حاجة في group by هو انك تبقى متخيل شكل الـ table ده
+لأن رغم ان الـ table ده ممكن يكون شكله عادي جدا بالنسبالك وممكن تكون عملت زيه على word او excel قبل كده
+الا ان الـ table ده مينفعش يبقى final output في sql
+مش عايزين حتى نقول عليه table بعد كده الحاجة اللي ادامنا ديه اسمها groups
+و الصفة المميزة للـ groups هي ان عدد الـ rows مش ثابت في كل الـ columns
+يعني هنا في ٣ rows في الـ team وقدامهم 10 rows في الـ player
+خليك فاكر دايما ومتخيل الـ state دي
+دي state الـ groups اللي ماتنفعش تبقى final output وفيها عدد الـ rows مش ثابت في كل الـ columns
+
+
+
+
+ولاحظ هنا ان  الـ aggregate function اللي في الـ select مش بس جات عملت الـ count علشان تجيبلنا المعلومة الي احنا عايزنها
+دي كمان طلعتني من state الـ groups واديتني table عادي اللي ينفع يبقى output في SQL
+لأنها خدت collection of rows لكل group وطلعت value واحدة لكل group
+وده يوضح الارتباط الوثيق اللي بين group by والـ aggregate functions ويفهمنا ليه هم غالبا بيستخدموا مع بعض
+
+
+يعني ممكن نلخص الموضوع على انه خطوتين
+أولا group by بتقسم الـ table لـ groups بناء على column معين
+وبتيجي بعدها الـ aggreagate function اللي في الـ select clause تعمل الـ Operation اللي احنا عايزنها على كل group  وفوق ده بترجعني لـ state الـ table تاني
+
+
+
+
+=====================Section 3 (Sql implementation)==================>
+بعد ما اخدنا فكرة عن الـ groups تعالى نرجع للـ output اللي كان معانا في اول الـ video
+ونحاول نكتب الـ query اللي هتوصلنا ليه
+كنا عايزين نجيب average اسعار الـ products في كل category
+اوكيه خالينا نقول select ومش مهم select ايه دلوقتي
+From categories
+وهنعمل Inner join مع الـ products لأن هو ده الـ table اللي فيه اسعار المنتجات
+On categories.id = products.category_id والـ condition بتاعتنا
+عايزين بقى بعد كده نقسم الـ rows بتاعتنا لـ groups بحيث كل الـ rows اللي ليها نفس الـ category name يبقوا مع بعض
+فهنعمل group by الـ categories.name;
+وخلينا نرجع للـ select وهنقول select الـ categories.name, avg(price) او Products.price زي ما تحب
+وهنلاقي الـ output اللي عايزينه طلع بنجاح
+
+
+
+
+تعالى كالعادة نمسك الـ query دي واحدة واحدة كده ونمشي عليها بالـ logical processing order
+لحد ما نعرف وصلنا للـ outupt ده ازاي
+مبدأيا ده ترتيب الـ group by في الـ logical processing order ولاحظ انها قبل الـ select اللي بنستخدم فيها الـ aggregate functions
+يلا نبدأ
+اول حاجة هنجيب الـ categories table
+وهنعملها inner join مع الـ products table
+الـ inner join عبارة عن خطوتين الـ cartesian product والـ qualification
+وده هيبقى الـ Output بتاعها
+اللي هيدخل على الخطوة اللي بعدها وهي group by الـ categories name
+واللي هتحول الـ table بتاعنا لـ groups 
+وهيبقى بالشكل ده
+وهنيجي اخيرا للـ select واللي هنختار فيها الـ categories.name و avg(price)
+الـ categories.name هتيجي زي ماهي
+والـ aggregate functions avg هتاخد كل group من الـ Prices وهتحسب الـ average بتاعه وهترجع value واحدة لكل group
+وهيبقى شكل الـ final output كده
+  
+
+
+
+===============Section 4 (group by rule)================>
+
+
+قبل ما نحل examples خليني اسألك سؤال صغيرعلشان نتأكد اننا فاهمين بعض
+لو قولتلك انا مش بس عايز الـ category name والـ average price انا عايز كمان الـ category id
+ركز معايا بقى علشان ده سبب اشهر error هتشوفه بسبب group by
+لو اتسرعت وروحت مزود categories.id في الـ select
+فطبعا هيطلعلك الـ error ده
+**select categories.id, categories.name, avg(price)**
+تعالى كده نرجع لـ steps الـ logical Processing order ونشوف المشكلة حصلت فين
+هنبدأ من بعد الـ join لأن مفيش فرق في كل الخطوات اللي قبل كده
+وده كان شكل الـ table بعد ماخلصنا الـ join
+هنعمل group by أللي هتحول الـ table لـ groups
+وبعد كده هنعمل select للـ category id و الـ category name وللـ avg price
+هنشيل كل الـ columns اللي مش في الـ select وبعد كده ييجي دورالـ aggregate function
+اللي هتاخد الـ average بتاع كل مجموعة من الـ products
+وهيبقى الـ output بتاعنا بالشكل ده
+اه هنا المشكلة بانت، عدد الـ rows مش ثابت في كل الـ columns
+لما عملنا select للـ categories.id بقى معانا column مش ماشي مع الباقي
+واللي معناه ان احنا في state الـ groups اللي قولنا انها ماينفعش تطلع كأ final output في 
+sql ودايما هيطلعلك الـ error ده لو حاولت تطلعها
+
+
+وعلشان نحل المشكلة دي محتاجين نخلي الـ ids اللي في كل group تبقى row واحد بدل ما هم اكتر من row كده
+علشان يبقوا ماشيين مع الباقي
+وممكن نعمل ده بطريقة من اتنين
+بس خلينا واخدين بالنا مبدأيا ان الـ category id ثابت لكل category name
+يعني دايما electronics ادامها واحد
+وده شئ بديهي جدا يعني، هم الاتنين جايين من نفس الـ row في نفس table في الآخر، احنا بس عملنا group by الـ category name
+يبقى هدفنا بقى اوضح دلوقتي
+احنا عايزين ناخد مجموعة من الـ rows كلهم فيهم نفس الـ value وليكن مثلا كلهم وحايد وارجع واحد وحيد 
+ممكن نعمل ده بطريقة شقية 
+ايه رأيك لو استخدمنا min aggreagte function
+لو مثلا بعت لـ min 5 وحايد فهترجعلي واحد في الآخر
+صح الـ Min بتاعة ليستة كلها وحايد واحد
+ولو كلها اربعات يبقى 4 وهكذا
+لأن كلهم بيساوا بعض في الآخر فالـ Minimum بتاعهم هيبقى واحد منهم
+احنا بنصحك على Min بصراحة احنا مش عايزين الـ Minimum خالص، احنا اديناها نفس الـ value كذا مرة و خدناها value واحدة في الآخر، واللي هو بالصدفة بيتماشى مع الـ behavior بتاعها
+ونفس الـ behavior موجود في max طبعا
+لو اديتلها ليستة فيها 3 خمسات هترجعلي 5 واحدة في الآخر
+نرجع للـ query
+هنحط categories.id جوا min function
+ولو عملنا run للـ query الـ error هيروح وهيطلعلنا الـ Output اللي احنا عايزينه والشمس هتشرق والسما هتصفى وهيعم الفرح والسعادة جميع ارجاء المكان
+
+
+اه كان في طريقة تانية
+في معلومة انا لسه مقلتهاش وهي انك ممكن تعمل group by اكتر من column
+يعني ممكن تقول group by categories.id, categories.name
+ودي هنتكلم عنها اكتر كمان شوية
+عايزك تبقى عارف دلوقتي انها هتخلي شكل الـ table كده
+وهتيجي في الآخر الـ aggregate function في الـ select تحسب الـ average وتطلعلنا الـ final output
+  
+
+
+
+SELECT categories.id, categories.name, avg(price)
+FROM products
+INNER JOIN categories
+        ON products.category_id = categories.id
+GROUP BY categories.id, categories.name;
+
+
+SELECT min(categories.id), categories.name, avg(price)
+FROM products
+INNER JOIN categories
+        ON products.category_id = categories.id
+GROUP BY categories.name;
+وببصة سريعة على الطريقتين اللي استخدمناهم
+ممكن نطلع بأهم قاعدة في استخدام group by
+الا وهي، لو هتستخدم group by
+ففي الـ select clause مسموحلك بس تستخدم الـ columns اللي استخدمتها في الـ group by 
+وأي columns تانية لازم تبقى جوا aggregate function
+لأن لو الشرط ده مش متحقق الـ table هيكون لسه في state الـ groups واللي ما تنفعش تبقى output
+
+
+============Section 6 (sub groups) ===================>
+
+
+Brand
+	Car
+	Model
+	BMW
+	3 Series
+	330i
+	BMW
+	3 Series
+	M340i
+	BMW
+	X5
+	xDrive40i
+	BMW
+	X5
+	xDrive45e
+	Toyota
+	Corolla
+	LE
+	Toyota
+	Corolla
+	SE
+	Toyota
+	Camry
+	XLE
+	Toyota
+	Camry
+	TRD
+	Hyundai
+	Elantra
+	SEL
+	Hyundai
+	Tucson
+	Limited
+	
+
+خلينا نتكلم اكتر عن group by بأكتر من column
+في طريقتين ممكن تفهم بيهم الموضوع ده، هقولك عليهم وانت اختار الطريقة الاحسن ليك
+لو عندي الـ table فيه شركات وعربيات الشركات دي والـ Models
+يعني BMW عندها عربيتين فيها 3 series و x5
+و 3series فيها 330 و 340 وهكذا في باقي الـ brands
+لو جينا عملنا group by الـ brand و الـ car
+ممكن تقول اوكيه هنبدأ بالبراند
+الـ bmws كلهم هيعملوا group و toyota هتعمل group وهيونداي هتعمل group
+وبعد كده نعمل group by car فالـ 3 series هتعمل group جوا group bmw وكذلك x5 وهكذا
+وبرضه رغم ان الـ table ده شكله منطقي جدا بالنسبالك بس SQL مش بتعمل كده
+
+
+Brand
+	Car
+	Model
+	BMW
+
+
+	3 Series
+	330i
+	M340i
+	X5
+	xDrive40i
+	xDrive45e
+	Toyota
+
+
+	Corolla
+
+
+	LE
+	SE
+	Toyota
+
+
+	Camry
+
+
+	XLE
+	TRD
+	Hyundai
+	Elantra
+	SEL
+	Hyundai
+	Tucson
+	Limited
+	
+
+فكرة ان يبقى في جروب جوا الجروب أو اللي ممكن نسميها الـ sub groups او الـ Nested groups
+دي حاجة SQL مش بتعملها
+امال ايه اللي بيحصل
+اللي بيحصل ان الـ subgroups هتقسم الـ groups بحيث انها تبقى ماشية زيها
+يعني هيبقى عندك في الآخر group أسمه bmw 3series و جروب تاني اسمه bmw x5 وهكذا
+وعلشان تبقى فاهم الموضوع اكتر 
+فـ group by بتطلع الـ unique combinations بتاعة الـ columns اللي انت مدهالها
+يعني ايه Unique combinations 
+يعني من الآخر الـ row المتكرر هيتمسح
+مش بتفكرك بحاجة دي؟ distinct صح
+تخيل دايما وفكر ان group by بتقسم الـ groups زي distinct
+يعني بتشيل المتكرر وهي بتكون الـ groups
+وInternally جوا الـ database group by بتستخدم نفس algorithms distinct علشان تـ identify الـ groups
+يعني لو قلت group by brand
+المتكرر هيتشال
+هيبقى عندي واحدة bmw وو احدة toyota وواحدة هيونداي
+كل واحدة من دول هتبقى group
+======== transition
+ولو قلت group by brand, car
+هشيل برضه كل الـ rows المتكررة
+وهو ده معنى الـ unique combinations
+ع combination bmw w 3 series هيبقى موجود مرة واحدة
+وكل row هيبقى group
+يعني bmw 3 series هتبقى group
+و bmw x5 هتبقى group وهكذا
+وبعد كده كمل طريقك بقى بالـ select و الـ aggreagate functinos على حسب اللي انت عايز تعمله
+تعالى نحل شوية examples
+
+
+=============Section 5 (practice)====================>
+Screen rec
+
+
+
+
+============Section 7 (group by Null) =================>
+
+
+في الآخر كده انا حاسس اننا مسقطين حاجة
+Null 
+ماذا عن null
+ايه موقفها من group by
+تعالى نجيب table الـ players اللي كان معانا في الاول
+تخيل كده لو في شوية لعيبة مش مسجلين في فرق
+فالـ team بتاعهم بـ null
+وانا جييت عملت group by الـ team
+ايه اللي هيحصل للعيبة دول هل هيتحطوا في group واحد
+ولا كل واحد هيبقى لوحده في group وخلاص
+سؤال محير بصراحة
+خاصة اننا عارفين ان في sql مفيش 2 nulls مختلفين عن بعض
+ومفيش 2 nulls زي بعض
+بس في الواقع group by بتلم كل الـ Nulls في group واحد عادي جدا
+ولو ده كان شكل table players
+وكتبنا الـ query دي
+هيطلعلنا output فيه team null وعدد اللعيبة اللي فيه 3
+===========Section 7 (Summary)============>
+
+
+خلينا نلخص كل النقط اللي اتكلمنا فيها سريعا
+* ع group by بتحول الـ table لـ groups اللي بتبقى بالمنظر ده
+* ولو عندي Nulls بتلمهم كلهم في جروب واحد
+* استخدام group by غالبا بيبقى هدفه اننا عايزين نعمل operation على الـ groups دي
+* وبنستخدم  الـ aggregate functions علشان نعمل الـ Operation دي
+* وده ترتيب الـ group by في الـ locical processing order لاحظ انها بعد الـ where وقبل الـ select اللي فيها الـ aggregate functions
+* في قاعدة اساسية ومهمة جدا في استخدام الـ group by وهي انك مجرد انك استخدمت group by ما تقدش تعمل select غير للـ columns اللي جوا الـ group by واي column تاني لازم يبقى يبقى جوا aggregate function وفهمنا كويس الـ قاعدة دي جايه منين
+* وأخيرا ممكن تعمل group by بأكتر من column
+وسواء عملت group by columns واحد او اكتر فـ group by بتحدد الـ groups المختلفة زي distinct
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Brand
+	Car
+	Model
+	BMW
+	3 Series
+	330i
+	BMW
+	3 Series
+	M340i
+	BMW
+	X5
+	xDrive40i
+	BMW
+	X5
+	xDrive45e
+	Toyota
+	Corolla
+	LE
+	Toyota
+	Corolla
+	SE
+	Toyota
+	Camry
+	XLE
+	Toyota
+	Camry
+	TRD
+	Hyundai
+	Elantra
+	SEL
+	Hyundai
+	Tucson
+	Limited
+	
+
+
+
+
+
+The End of Video Content
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Game
+يعني لو وريتك الـ queries عشوائية ممكن تقولي مين فيهم صح ومين غلط
+وأعمل Pause ثانية فكر
+أول واحدة
+SELECT department, salary
+FROM employees
+GROUP BY department;
+
+
+دي غلط لأنه استخدم salary جوا الـ select ومش موجودة في الـ group by
+
+
+طب ودي
+
+
+
+
+SELECT product_id, SUM(sales)
+FROM orders
+GROUP BY product_id;
+
+
+دي صح، عمل group by الـ product_id
+واستخدم في الـ select product_id و الـ sales موجودة جوا aggregate function
+
+
+تالت واحدة
+SELECT city, state, COUNT(*)
+FROM locations
+GROUP BY state;
+
+
+دي غلط، عامل select لـ city ومش موجودة جوا الـ group by
+لازم كانت تبقى 
+وأخيرا
+SELECT school_name, grade_level, COUNT(student_id) 
+FROM students 
+GROUP BY school_name, grade_level;
+
+
+دي طبعا صح الـ school_name و grade_level اللي في الـ select موجودين في group by و student_id جوا aggregate function
+
+
+Screen recording
+-- Report the user_id, and the number of orders for
+-- users who made orders
+select user_id, count(*)
+from orders
+group by user_id;
+-- Report first_name, last_name, and number of orders
+-- for all users
+select u.first_name, u.last_name, count(o.id)
+from users u
+left join orders o
+        on u.id = o.user_id
+group by u.id, u.first_name, u.last_name;
+-- Report the categories of the products in stock
+-- without using distinct
+select c.name
+from products p
+inner join categories c
+        on p.category_id = c.id
+where p.stock_quantity > 0
+group by c.name;
+        
+-- Report the number of orders for every product
+select p.name, count(o.id)
+from products p
+inner join order_items oi
+        on p.id = oi.product_id
+inner join orders o
+        on oi.order_id = o.id
+group by p.id, p.name;
+-- Report the total sales for every category
+select c.name, coalesce(sum(oi.item_price), 0)
+from categories c
+left join products p
+        on c.id = p.category_id
+left join order_items oi
+        on p.id = oi.product_id
+group by c.id, c.name;
+
+
+-- Report a list of All users' and the amount
+-- they spent on our platform
+-- include theses users columns only
+-- [id, first_name, last_name]
+select u.id, u.first_name, u.last_name,
+                coalesce(sum(total_amount), 0)
+from users u
+left join orders o
+        on u.id = o.user_id
+group by u.id, u.first_name, u.last_name;

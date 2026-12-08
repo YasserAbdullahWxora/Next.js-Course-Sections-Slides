@@ -1,0 +1,276 @@
+==========Section 1 (Topic introduction) =============>
+في صباح يوم ممطر
+صحي المدير الفني بتاع table الـ players
+بيفكر في سؤال تاني
+هو ايه الفرق اللي فيها 3 لعيبة او اكتر
+جمع كل اللعيبة في أوضة اللبس تاني
+وقسمهم لـ groups على حسب الفريق اللي بيلعب فيه كل لعيب
+وبدأ يعد كل group 
+تمام الـ group ده 5 اللي هي اكبر من او بتساوي الـ 3 يبقى الأهلي بيحقق الـ condition
+والـ group ده 3 يبقى الزمالك هو كمان بيحقق الـ condition
+واخيرا الـ group ده فيه 2 بس يبقى مش بيحقق الـ condition
+وقدر يوصل لإجابة نهائية لسؤاله وهي
+الأهلي والزمالك
+لاحظ ان اللي عمله المدير الفني هنا
+هي عملية filteration 
+لكنها filteration من نوع خاص
+هو عمل filteration للـ groups
+يعني هو اضطر في الأول انه يقسم اللعيبة لـ groups
+علشان يقدر يوصل لمعلومة عدد اللعيية اللي في كل group
+وبعد كده قارن المعلومة دي مع الـ condition اللي معاه
+لحد ما وصل للي بيدور عليه في الآخر
+وجود feature تسمحلك انك تعمل filteration والـ data في state الـ groups
+حاجة لذيذة جدا
+لأن في بعض الحالات زي المثال اللي معانا ده الـ filteration لازم يحصل للـ groups
+والـ keyword اللي في sql اللي بتخلينا نقدر نعمل كده اسمها having
+Having بتعمل filteration زي where بس بتشتغل على الـ groups
+تعالى نسيب اوضة اللبس ونرجع للـ tables بتاعتنا
+==================Section 2 (SQL introduction)===========>
+هنعمل نفس الخطوتين اللي عملهم المدير الفني على table الـ Players
+أول خطوة هي اني اقسمه لـ groups على حسب الـ team
+وهنعمل ده بإستخدام group by(team) 
+وبعد ما قسمناه لـ groups
+هندخل على الخطوة التانية و هي الـ filtration
+هنستخدم having لأول مرة في حياتنا اللي بتعمل filteration للـ groups
+والـ condition كانت ان عدد اللعيبة اكبر من او بيساوي الـ 3
+فهنتسخدم aggreagte function count(player) علشان اعرف عددهم
+اكبر من او بيساوي الـ 3
+وبعد كده هـ select الـ team علشان اوصل للـ output اللي عايزه
+اللي هو اهلي وزمالك
+ولو حولنا الـ steps دي لـ query هتبقى كده
+جبنا table الـ players
+قسمناه لـ groups بـ group by team
+بحد كده عملناله filteration بـ Having و الـ condition اللي معانا
+وهنـ select team
+
+
+
+
+بس غريب الـ syntax ده شويه مش كده؟
+أول مرة نشوف aggreagte function زي count(player) جوا condition
+بس مجرد ما تتخيل شكل الـ groups هتلاقيه لا غريب ولا حاجة
+أنا عايز اعمل filteration للـ groups
+فيإما هعمل 
+filteration بالـ column أللي عامل بيه group by 
+اللي هو هنا team
+واقول  having team = 'Ahly' مثلا
+او لأي column تاني بس يبقى جوا aggreagte function
+فممكن اقول having count(player) >=3
+لأن الـ aggreagte function هتقدر تاخد مجموعة الـ row أللي في كل group
+وهتطلعلي value واحدة بس اقدر اقارنها مع الـ condition اللي معايا
+والـ groups اللي بتحقق الـ condition بس هيكملوا معانا
+فاكر المدير الفني كان مطلع value واحدة لكل group
+صح
+اللي هما كانوا 5 ، 3 ، 2 وكان بيقارنهم مع الـ conditon بتاعته
+
+
+
+
+ومن كده نقدر نستنتج ان نفس الـ rule اللي قولناه على group by وselect
+بيـ apply على group by و having
+اي column جوا Having لازم يبقى موجود في group by أو يبقى جوا aggreagte function
+
+
+
+
+ملاحظة كمان اكيد انت اخدت بالك منها بس خالينا نقولها برضه
+اكيد اخدت بالك ان 
+رغم ان الـ aggregate function اللي جوا having خدت collection of rows وطلعت value واحدة
+بس الـ value دي تم استخدمها بس في الـ filteration
+والـ Ouptu بتاع having لسه في state groups
+________
+وتفضل Select هي المسئولة عن انها تطلعني من الـ state دي
+ده طبعا على عكس الـ aggregate functions اللي كانت في الـ select اللي كانت بتستخدم الـ value الواحدة دي
+وبتطلعني من state groups
+
+
+
+
+وده يفهمك الـ aggregate functions اكتر
+يعني الـ aggregate functions زي ما قولنا مليون مرة بتاخد collection of rows وبتطلع value واحدة بس
+بس ايه اللي هيحصل بالـ value دي يعتمد على الحاجة اللي بتستخدم الـ aggregate functions
+يعني في having خدنا الـ value الواحدة دي واستخدمناها علشان الـ filteration
+بس في select خدنا الـ value الواحدة دي وطلعناها في الـ output في الآخر
+
+
+============= Section 3 (Logical processing order (Where, on, having))========>
+تعالى نبص بصة على having مكانها فين في الـ logical processing order
+احنا قولنا Having بتشتغل على الـ groups فمنطقي جدا اني الاقيها بعد الـ group by
+بس الأهم من انها بعد group by
+انه هم الاتنين بعد where
+where اللي بتعمل filteration للـ Individual rows
+
+
+
+
+وده يدخلنا للنقطة اللي بعدها 
+احنا شوفنا 3 طرق filteration لحد دلوقتي
+where , on , having
+تعالى كده نراجعهم ونراجع الحاجات المشتركة والمختلفة مابينهم
+
+
+
+
+مبدأيا هم شبه بعض في ايه؟
+اكيد في ان كلهم بيعملوا filteration
+وبيعملوا filteration بناء على predicates أو conditions معينة
+وطالما قولنا conditions يبقى بنستخدم فيها comparison operators زي = و  < و > وحاجات تانية كتير
+وlogical operators زي الـ or, and, not 
+طبعا نقدر نستخدم كل الحاجات دي معاهم كلهم
+والـ result بتبقى boolean value
+اللي هي في sql ternary value
+لأنها ممكن تبقى true or false or unowkn
+ديه الحاجات مشتركة بين الـ 3
+بالنسبة للحاجات المختلفة، فهما مختلفين بشكل اساسي في هدفهم ومكان استخدامهم
+ع where بنستخدمها علشان نـ filter indvidual rows او rows مفردة وبتحصل بعد الـ join
+ع on برضه بتفلتر individual rows بس بتحصل كجزء من الـ Join process في Inner join وOuter join
+أما having فمش بتتعامل مع individual rows هي بتشتغل على groups وبتفلتر بالـ column اللي معمول بيه group by
+او بـ aggregate functions على الـ columns التانية
+
+
+Happens
+	Filters
+	clause
+	After Join
+	Individual rows
+	where
+	As part of the join process
+	Individual rows
+	on
+	After group by
+	groups
+	having
+	
+
+============= Section 4 (where & having) ========>
+بس هل استخدام having علشان أفلتر بالـ column اللي معمول بيه group by دي فكرة حلوة؟
+خالينا نرجع لـ table الـ Players
+تعالى بعد ما نعمل group by الـ team
+نفلتر بـ  having team = 'Ahly'
+ورغم ان الـ query دي صح وهتطلع الـ Output اللي انت عايزه 
+بس ده bad practice
+ليه ده bad practice
+لأن بإختصار انا مش محتاج groups خالص علشان أفلتر بالـ team
+دي معلومة موجودة جوا كل row
+فممكن استخدم where عادي جدا قبل اصلا ما نقسم الـ table لـ groups
+وكمان لو عملت filteration بالـ where انا بقلل عدد الـ rows اللي داخلة الـ group by 
+فده بيحسن performance الـ query 
+طبعا على اعتبار ان الـ Optimizer ما اتدخلش علشان يصلح الجيريمة دي
+بس الـ optimizer ليه limitaions في الآخر يعني
+
+
+
+
+============= Section 5 (Practice) ========>
+Screen recording
+** بعد ما اخدنا فكرة كويسة عن having تعالى نستخدمها في real life example **
+select u.id,
+                u.first_name,
+                u.last_name,
+                count(o.id)
+from users u
+inner join orders o
+        on u.id = o.user_id
+where o.total_amount > 10
+group by u.id, u.first_name, u.last_name
+having count(o.id) > 1;
+
+
+تعالى نمسك الـ query دي ونمشي عليها واحدة واحدة بالـ logical processing order لحد ما نشوف الـ Output ده طلع ازاي
+هنبدأ بتجهيز الـ data sources بتاعتنا 
+هنجيب table الـ Users ونعمله inner join 
+مع table الـ Orders
+الـ Inner join 2 steps 
+ع cartesian product و qualification
+بعد ما يحصلوا هيبقى ده شكل الـ output اللي هيدخل على الخطوة اللي بعدها وهي where
+هنختار بس الـ orders اللي الـ total amount بتاعها اكبر من 10
+واللي هيتبقى هيدخل على الخطوة اللي بعدها وهي group by
+هنا كل user هيكون group
+وبكده هنبقى مستعدين للخطوة اللي بعدها وهي الـ group filteration واللي هنعمله بـ having
+الـ condition هنا ان الـ groups أللي فيها اكتر من Order بس هم اللي هيكملوا معانا
+وهيروحوا للـ step اللي بعدها وهي select
+هنختار الـ user id و الـ first_name والـ last_name
+وهنعد الـ Orders بأستخدام count(o.id) اللي هتاخد الـ Order ids وتعدهم
+وتدينا في الآخر الـ final output
+============= Section 6 (summary)?========>
+خالينا نعمل summary سريع للنقط اللي اتكلمنا فيها
+ع having هي keyword بتخليني اقدر اعمل filteration للـ groups
+وده مكانها في الـ logical processing order diagram 
+ع having بتاخد Input على شكل groups من group by وبتطلع output برضه على شكل groups بعد ما تعمل الـ filteration
+لو المعلومة اللي عايز تعمل بيها filteration موجودة عادي في individual rows فأستخدم where 
+وماتستخدمش having الا لو المعلومة دي مش هتبان غير في الـ groups
+
+
+
+
+id|first_name|last_name|email                 |city      |id|user_id|order_date             |total_amount|status   |
+--+----------+---------+----------------------+----------+--+-------+-----------------------+------------+---------+
+ 1|Mohamed   |Saad     |m.saad@example.com    |Cairo     | 1|      1|2024-09-22 10:30:00.000|      719.98|Shipped  |
+ 2|Rana      |Elsayed  |r.elsayed@exampled.com|Fayoum    | 2|      2|2024-09-21 15:45:00.000|       69.98|Delivered|
+ 3|Amr       |Zayed    |a.zayed@example.com   |Alexandria| 3|      3|2024-09-20 09:10:00.000|     1029.98|Pending  |
+ 3|Amr       |Zayed    |a.zayed@example.com   |Alexandria| 4|      3|2024-10-30 16:27:33.000|       89.97|Delivered|
+ 2|Rana      |Elsayed  |r.elsayed@exampled.com|Fayoum    | 5|      2|2024-10-30 16:28:45.000|        7.35|Pending  |
+
+
+
+
+
+
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+--report the id, first_name, last_name, number of orders
+-- for returning users
+-- returning users are users who made more than one order
+-- but each of these orders has to exceed $10
+select u.id, u.first_name, u.last_name, count(o.id)
+from users u
+inner join orders o
+        on u.id = o.user_id
+where o.total_amount > 10
+group by u.id, u.first_name, u.last_name
+having count(o.id)>1;
+
+
+-- categories that have avg product price more than 25
+select c.name, avg(p.price)
+from categories c
+inner join products p
+        on c.id = p.category_id
+group by c.id, c.name
+having avg(p.price) > 25;
+-- categories elly 3amlt total sales b3d '21-10-20024'
+-- akbr mn 50
+select c.name, sum(o.total_amount), count(distinct o.id)
+from categories c
+inner join products p
+        on c.id = p.category_id
+inner join order_items oi
+        on p.id = oi.product_id
+inner join orders o
+        on oi.order_id = o.id
+where o.order_date > '2024-09-21'
+group by c.id, c.name
+having sum(o.total_amount) > 50;
+;

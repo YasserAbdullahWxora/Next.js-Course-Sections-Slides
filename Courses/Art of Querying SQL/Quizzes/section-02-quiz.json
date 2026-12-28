@@ -1,0 +1,174 @@
+{
+  "version": 1,
+  "title": {
+    "en": "Section 2 Quiz: Basic SQL Query",
+    "ar": "كويز Section 2: أساسيات الـ SQL Query"
+  },
+  "questions": [
+    {
+      "en": {
+        "text": "Which keyword renames a column in the output only?",
+        "explanation": "AS gives the column a temporary name (aliasing) in the output. The table itself does not change."
+      },
+      "ar": {
+        "text": "إيه الـ keyword اللي بتغيّر اسم column في الـ output بس؟",
+        "explanation": "الـ AS بتدّي الـ column اسم مؤقت في الـ output (aliasing)، والـ table نفسه مش بيتغيّر."
+      },
+      "options": [
+        {
+          "key": "a",
+          "en": "AS",
+          "ar": "AS"
+        },
+        {
+          "key": "b",
+          "en": "RENAME",
+          "ar": "RENAME"
+        },
+        {
+          "key": "c",
+          "en": "ALIAS",
+          "ar": "ALIAS"
+        },
+        {
+          "key": "d",
+          "en": "NAME",
+          "ar": "NAME"
+        }
+      ],
+      "correctOptionKey": "a"
+    },
+    {
+      "en": {
+        "text": "WHERE salary BETWEEN 1000 AND 5000: what happens to an employee whose salary is exactly 5000?",
+        "explanation": "BETWEEN is inclusive: both 1000 and 5000 are part of the range."
+      },
+      "ar": {
+        "text": "WHERE salary BETWEEN 1000 AND 5000: موظف مرتبه 5000 بالظبط هيحصله إيه؟",
+        "explanation": "الـ BETWEEN is inclusive، يعني الـ 1000 والـ 5000 الاتنين جوه الـ range."
+      },
+      "options": [
+        {
+          "key": "a",
+          "en": "Excluded",
+          "ar": "مش هيطلع"
+        },
+        {
+          "key": "b",
+          "en": "Included",
+          "ar": "هيطلع"
+        },
+        {
+          "key": "c",
+          "en": "The query fails",
+          "ar": "الـ query هتطلع error"
+        },
+        {
+          "key": "d",
+          "en": "Included only if no salary is NULL",
+          "ar": "هيطلع بس لو مفيش salary بـ NULL"
+        }
+      ],
+      "correctOptionKey": "b"
+    },
+    {
+      "en": {
+        "text": "10 employees, 2 of them have a NULL salary. How many rows does WHERE salary = 5000 OR salary <> 5000 return?",
+        "explanation": "Comparing NULL to anything gives UNKNOWN, so the 2 NULL rows never become TRUE and never reach the output."
+      },
+      "ar": {
+        "text": "عندك 10 موظفين، 2 منهم الـ salary بتاعهم NULL. WHERE salary = 5000 OR salary <> 5000 هترجع كام row؟",
+        "explanation": "أي مقارنة مع NULL نتيجتها UNKNOWN، فالـ 2 rows دول عمرهم ما هيبقوا TRUE ومش هيطلعوا."
+      },
+      "options": [
+        {
+          "key": "a",
+          "en": "10",
+          "ar": "10"
+        },
+        {
+          "key": "b",
+          "en": "0",
+          "ar": "0"
+        },
+        {
+          "key": "c",
+          "en": "8",
+          "ar": "8"
+        },
+        {
+          "key": "d",
+          "en": "2",
+          "ar": "2"
+        }
+      ],
+      "correctOptionKey": "c"
+    },
+    {
+      "en": {
+        "text": "Which condition returns the employees whose salary is NULL?",
+        "explanation": "IS NULL always answers TRUE or FALSE. Comparing with = NULL gives UNKNOWN, so no rows come back."
+      },
+      "ar": {
+        "text": "أنهي condition هتطلّع الموظفين اللي الـ salary بتاعهم NULL؟",
+        "explanation": "الـ IS NULL إجابتها دايمًا TRUE أو FALSE، إنما = NULL نتيجتها UNKNOWN ومش هترجّع ولا row."
+      },
+      "options": [
+        {
+          "key": "a",
+          "en": "salary = NULL",
+          "ar": "salary = NULL"
+        },
+        {
+          "key": "b",
+          "en": "salary <> NULL",
+          "ar": "salary <> NULL"
+        },
+        {
+          "key": "c",
+          "en": "salary IN (NULL)",
+          "ar": "salary IN (NULL)"
+        },
+        {
+          "key": "d",
+          "en": "salary IS NULL",
+          "ar": "salary IS NULL"
+        }
+      ],
+      "correctOptionKey": "d"
+    },
+    {
+      "en": {
+        "text": "In SQL's ternary logic, what is the result of NULL = 5000?",
+        "explanation": "NULL means missing information, so SQL can't tell if it equals 5000: the answer is UNKNOWN (the yellow lamp)."
+      },
+      "ar": {
+        "text": "في الـ ternary logic بتاعة SQL، نتيجة NULL = 5000 إيه؟",
+        "explanation": "الـ NULL معناها معلومة مش موجودة، فـ SQL مش عارفة هي بتساوي 5000 ولا لأ: الإجابة UNKNOWN (اللمبة الصفرا)."
+      },
+      "options": [
+        {
+          "key": "a",
+          "en": "UNKNOWN",
+          "ar": "UNKNOWN"
+        },
+        {
+          "key": "b",
+          "en": "TRUE",
+          "ar": "TRUE"
+        },
+        {
+          "key": "c",
+          "en": "FALSE",
+          "ar": "FALSE"
+        },
+        {
+          "key": "d",
+          "en": "An error",
+          "ar": "error"
+        }
+      ],
+      "correctOptionKey": "a"
+    }
+  ]
+}

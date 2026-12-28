@@ -1,0 +1,174 @@
+{
+  "version": 1,
+  "title": {
+    "en": "Section 6 Quiz: Sorting & Pagination",
+    "ar": "كويز Section 6: الـ Sorting والـ Pagination"
+  },
+  "questions": [
+    {
+      "en": {
+        "text": "SELECT * FROM products with no ORDER BY: what order do the rows come in?",
+        "explanation": "SQL doesn't guarantee any order without ORDER BY, even if the output looks sorted today."
+      },
+      "ar": {
+        "text": "SELECT * FROM products من غير ORDER BY: الـ rows بترجع بأنهي ترتيب؟",
+        "explanation": "الـ SQL مش بتضمن أي ترتيب من غير ORDER BY، حتى لو الـ output شكله مترتب النهارده."
+      },
+      "options": [
+        {
+          "key": "a",
+          "en": "Always by id",
+          "ar": "دايمًا بالـ id"
+        },
+        {
+          "key": "b",
+          "en": "Always by insertion time",
+          "ar": "دايمًا بترتيب الإضافة"
+        },
+        {
+          "key": "c",
+          "en": "No order is guaranteed",
+          "ar": "مفيش ترتيب مضمون"
+        },
+        {
+          "key": "d",
+          "en": "Alphabetical by name",
+          "ar": "أبجديًا بالاسم"
+        }
+      ],
+      "correctOptionKey": "c"
+    },
+    {
+      "en": {
+        "text": "What is the default direction of ORDER BY?",
+        "explanation": "ORDER BY sorts ascending unless you write DESC after the column."
+      },
+      "ar": {
+        "text": "الـ ORDER BY بترتّب بأنهي اتجاه by default؟",
+        "explanation": "الـ ORDER BY بترتّب تصاعدي، إلا لو كتبت DESC بعد اسم الـ column."
+      },
+      "options": [
+        {
+          "key": "a",
+          "en": "ASC (ascending)",
+          "ar": "ASC (تصاعدي)"
+        },
+        {
+          "key": "b",
+          "en": "DESC (descending)",
+          "ar": "DESC (تنازلي)"
+        },
+        {
+          "key": "c",
+          "en": "Random",
+          "ar": "عشوائي"
+        },
+        {
+          "key": "d",
+          "en": "It must always be written",
+          "ar": "لازم تكتبه دايمًا"
+        }
+      ],
+      "correctOptionKey": "a"
+    },
+    {
+      "en": {
+        "text": "In Postgres, ORDER BY salary (ascending): where do the NULL salaries appear?",
+        "explanation": "Postgres treats NULL as larger than any value, so it comes last in ASC and first in DESC. Use NULLS FIRST / NULLS LAST to choose."
+      },
+      "ar": {
+        "text": "في Postgres، ORDER BY salary (تصاعدي): الـ salary اللي بـ NULL هيظهروا فين؟",
+        "explanation": "الـ Postgres بتعامل الـ NULL على إنها أكبر من أي value، فبتيجي في الآخر مع ASC وفي الأول مع DESC. وتقدر تحدد بـ NULLS FIRST / NULLS LAST."
+      },
+      "options": [
+        {
+          "key": "a",
+          "en": "At the start",
+          "ar": "في الأول"
+        },
+        {
+          "key": "b",
+          "en": "At the end",
+          "ar": "في الآخر"
+        },
+        {
+          "key": "c",
+          "en": "They are removed",
+          "ar": "بيتشالوا"
+        },
+        {
+          "key": "d",
+          "en": "In random places",
+          "ar": "في أماكن عشوائية"
+        }
+      ],
+      "correctOptionKey": "b"
+    },
+    {
+      "en": {
+        "text": "10 results per page. Which clause returns page 3?",
+        "explanation": "LIMIT is the page size, OFFSET is how many rows to skip: page 3 skips the first 20."
+      },
+      "ar": {
+        "text": "كل page فيها 10 results. أنهي clause بترجّع الـ page التالتة؟",
+        "explanation": "الـ LIMIT هو عدد الـ results في الـ page، والـ OFFSET عدد الـ rows اللي هتسيبها: الـ page التالتة بتسيب أول 20."
+      },
+      "options": [
+        {
+          "key": "a",
+          "en": "LIMIT 3 OFFSET 10",
+          "ar": "LIMIT 3 OFFSET 10"
+        },
+        {
+          "key": "b",
+          "en": "LIMIT 10 OFFSET 30",
+          "ar": "LIMIT 10 OFFSET 30"
+        },
+        {
+          "key": "c",
+          "en": "LIMIT 10 OFFSET 3",
+          "ar": "LIMIT 10 OFFSET 3"
+        },
+        {
+          "key": "d",
+          "en": "LIMIT 10 OFFSET 20",
+          "ar": "LIMIT 10 OFFSET 20"
+        }
+      ],
+      "correctOptionKey": "d"
+    },
+    {
+      "en": {
+        "text": "Why should LIMIT and OFFSET always be used with ORDER BY?",
+        "explanation": "Pagination needs a consistent order. If the order changes between requests, rows get skipped or duplicated."
+      },
+      "ar": {
+        "text": "ليه الـ LIMIT والـ OFFSET لازم يتستخدموا دايمًا مع ORDER BY؟",
+        "explanation": "الـ pagination محتاجة ترتيب ثابت، ولو الترتيب اتغيّر بين request والتاني هتلاقي rows اتـ skip ورows اتكررت."
+      },
+      "options": [
+        {
+          "key": "a",
+          "en": "Without it the query fails",
+          "ar": "من غيرها الـ query بتطلع error"
+        },
+        {
+          "key": "b",
+          "en": "Without a stable order, pages can skip some rows and repeat others",
+          "ar": "من غير ترتيب ثابت الـ pages ممكن تـ skip rows وتكرر rows تانية"
+        },
+        {
+          "key": "c",
+          "en": "It makes the query faster",
+          "ar": "علشان الـ query تبقى أسرع"
+        },
+        {
+          "key": "d",
+          "en": "OFFSET only works on sorted columns",
+          "ar": "الـ OFFSET بتشتغل على columns مترتبة بس"
+        }
+      ],
+      "correctOptionKey": "b"
+    }
+  ]
+}

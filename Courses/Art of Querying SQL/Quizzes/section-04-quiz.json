@@ -1,0 +1,174 @@
+{
+  "version": 1,
+  "title": {
+    "en": "Section 4 Quiz: Joins",
+    "ar": "كويز Section 4: الـ Joins"
+  },
+  "questions": [
+    {
+      "en": {
+        "text": "You have 2 pants and 3 shirts. How many rows does their Cartesian product have?",
+        "explanation": "Cartesian product = every row with every row: 2 × 3 = 6."
+      },
+      "ar": {
+        "text": "عندك 2 بنطلون و3 قمصان. الـ Cartesian product بينهم فيه كام row؟",
+        "explanation": "الـ Cartesian product يعني كله مع كله: 2 × 3 = 6."
+      },
+      "options": [
+        {
+          "key": "a",
+          "en": "5",
+          "ar": "5"
+        },
+        {
+          "key": "b",
+          "en": "3",
+          "ar": "3"
+        },
+        {
+          "key": "c",
+          "en": "6",
+          "ar": "6"
+        },
+        {
+          "key": "d",
+          "en": "2",
+          "ar": "2"
+        }
+      ],
+      "correctOptionKey": "c"
+    },
+    {
+      "en": {
+        "text": "Which steps make up an INNER JOIN?",
+        "explanation": "Cross join stops at the Cartesian product, inner join adds qualification, outer join adds preservation too."
+      },
+      "ar": {
+        "text": "الـ INNER JOIN فيها أنهي steps؟",
+        "explanation": "الـ cross join بتقف عند الـ Cartesian product، والـ inner join بتزوّد الـ qualification، والـ outer join بتزوّد الـ preservation كمان."
+      },
+      "options": [
+        {
+          "key": "a",
+          "en": "Cartesian product only",
+          "ar": "Cartesian product بس"
+        },
+        {
+          "key": "b",
+          "en": "Qualification only",
+          "ar": "Qualification بس"
+        },
+        {
+          "key": "c",
+          "en": "Cartesian product, qualification, preservation",
+          "ar": "Cartesian product ثم qualification ثم preservation"
+        },
+        {
+          "key": "d",
+          "en": "Cartesian product, then qualification",
+          "ar": "Cartesian product ثم qualification"
+        }
+      ],
+      "correctOptionKey": "d"
+    },
+    {
+      "en": {
+        "text": "What does SELECT * FROM x INNER JOIN y ON 1 = 1 return?",
+        "explanation": "1 = 1 is always TRUE, so every row of the Cartesian product passes the qualification step."
+      },
+      "ar": {
+        "text": "SELECT * FROM x INNER JOIN y ON 1 = 1 هترجّع إيه؟",
+        "explanation": "الـ 1 = 1 دايمًا TRUE، فكل rows الـ Cartesian product بتعدّي من الـ qualification step."
+      },
+      "options": [
+        {
+          "key": "a",
+          "en": "The same as CROSS JOIN",
+          "ar": "نفس الـ CROSS JOIN"
+        },
+        {
+          "key": "b",
+          "en": "No rows",
+          "ar": "ولا row"
+        },
+        {
+          "key": "c",
+          "en": "Only matching ids",
+          "ar": "الـ ids المتطابقة بس"
+        },
+        {
+          "key": "d",
+          "en": "An error",
+          "ar": "error"
+        }
+      ],
+      "correctOptionKey": "a"
+    },
+    {
+      "en": {
+        "text": "users LEFT JOIN orders ON users.id = orders.user_id, then WHERE orders.id IS NOT NULL. What do you get?",
+        "explanation": "WHERE runs after the join, preservation included, so it removes the preserved rows where orders.id is NULL."
+      },
+      "ar": {
+        "text": "users LEFT JOIN orders ON users.id = orders.user_id وبعدها WHERE orders.id IS NOT NULL. هيطلع إيه؟",
+        "explanation": "الـ WHERE بتحصل بعد الـ join كلها بالـ preservation، فبتشيل الـ rows اللي اتعملها preservation وفيها orders.id بـ NULL."
+      },
+      "options": [
+        {
+          "key": "a",
+          "en": "All users, with or without orders",
+          "ar": "كل الـ users سواء عملوا orders ولا لأ"
+        },
+        {
+          "key": "b",
+          "en": "Only users who made orders, like an inner join",
+          "ar": "الـ users اللي عملوا orders بس، زي الـ inner join"
+        },
+        {
+          "key": "c",
+          "en": "Only users without orders",
+          "ar": "الـ users اللي ماعملوش orders بس"
+        },
+        {
+          "key": "d",
+          "en": "An error",
+          "ar": "error"
+        }
+      ],
+      "correctOptionKey": "b"
+    },
+    {
+      "en": {
+        "text": "You need ALL users with their orders and order items. What is wrong with users LEFT JOIN orders ... INNER JOIN order_items ...?",
+        "explanation": "Preserved users have orders.id = NULL, so they fail the inner join's qualification. After an outer join, keep using outer joins."
+      },
+      "ar": {
+        "text": "عايز كل الـ users بالـ orders والـ order items. إيه الغلط في users LEFT JOIN orders ... INNER JOIN order_items ...؟",
+        "explanation": "الـ users اللي اتعملهم preservation الـ orders.id عندهم NULL فمش بيعدّوا من qualification الـ inner join. بعد الـ outer join كمّل outer join."
+      },
+      "options": [
+        {
+          "key": "a",
+          "en": "Nothing, it is correct",
+          "ar": "مفيش غلط، صح"
+        },
+        {
+          "key": "b",
+          "en": "LEFT JOIN cannot be followed by another join",
+          "ar": "مينفعش join بعد LEFT JOIN"
+        },
+        {
+          "key": "c",
+          "en": "The INNER JOIN drops the users who have no orders",
+          "ar": "الـ INNER JOIN بتشيل الـ users اللي ماعندهمش orders"
+        },
+        {
+          "key": "d",
+          "en": "The order of the tables makes it slower",
+          "ar": "ترتيب الـ tables بيخليها أبطأ"
+        }
+      ],
+      "correctOptionKey": "c"
+    }
+  ]
+}

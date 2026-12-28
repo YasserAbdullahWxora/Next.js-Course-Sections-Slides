@@ -1,0 +1,174 @@
+{
+  "version": 1,
+  "title": {
+    "en": "Section 5 Quiz: Groups",
+    "ar": "كويز Section 5: الـ Groups"
+  },
+  "questions": [
+    {
+      "en": {
+        "text": "employees has 10 rows and 2 salaries are NULL. What does COUNT(salary) return?",
+        "explanation": "Aggregate functions ignore NULL. Only COUNT(*) counts every row no matter what is inside."
+      },
+      "ar": {
+        "text": "table الـ employees فيه 10 rows و2 salary بـ NULL. COUNT(salary) هترجّع كام؟",
+        "explanation": "الـ aggregate functions بتتجاهل الـ NULL، والاستثناء الوحيد COUNT(*) اللي بتعدّ كل الـ rows."
+      },
+      "options": [
+        {
+          "key": "a",
+          "en": "10",
+          "ar": "10"
+        },
+        {
+          "key": "b",
+          "en": "2",
+          "ar": "2"
+        },
+        {
+          "key": "c",
+          "en": "0",
+          "ar": "0"
+        },
+        {
+          "key": "d",
+          "en": "8",
+          "ar": "8"
+        }
+      ],
+      "correctOptionKey": "d"
+    },
+    {
+      "en": {
+        "text": "Which aggregate functions must take numbers as input?",
+        "explanation": "AVG and SUM do arithmetic. MIN and MAX also work on text, using alphabetical order."
+      },
+      "ar": {
+        "text": "أنهي aggregate functions لازم تاخد أرقام كـ input؟",
+        "explanation": "الـ AVG والـ SUM بيعملوا عمليات حسابية، إنما الـ MIN والـ MAX ينفع ياخدوا text ويرتّبوا أبجديًا."
+      },
+      "options": [
+        {
+          "key": "a",
+          "en": "AVG and SUM",
+          "ar": "AVG و SUM"
+        },
+        {
+          "key": "b",
+          "en": "MIN and MAX",
+          "ar": "MIN و MAX"
+        },
+        {
+          "key": "c",
+          "en": "COUNT only",
+          "ar": "COUNT بس"
+        },
+        {
+          "key": "d",
+          "en": "All five",
+          "ar": "الخمسة كلهم"
+        }
+      ],
+      "correctOptionKey": "a"
+    },
+    {
+      "en": {
+        "text": "SELECT categories.id, categories.name, AVG(price) ... GROUP BY categories.name fails. Why?",
+        "explanation": "With GROUP BY, SELECT may only use the grouped columns; any other column must be inside an aggregate function."
+      },
+      "ar": {
+        "text": "SELECT categories.id, categories.name, AVG(price) ... GROUP BY categories.name بتطلع error. ليه؟",
+        "explanation": "مع الـ GROUP BY الـ SELECT تاخد الـ columns اللي عامل بيها group by بس، وأي column تاني لازم يبقى جوه aggregate function."
+      },
+      "options": [
+        {
+          "key": "a",
+          "en": "AVG cannot be used with joins",
+          "ar": "مينفعش AVG مع الـ joins"
+        },
+        {
+          "key": "b",
+          "en": "categories.name must come first",
+          "ar": "لازم categories.name يبقى الأول"
+        },
+        {
+          "key": "c",
+          "en": "categories.id is not in GROUP BY and not inside an aggregate",
+          "ar": "الـ categories.id مش في الـ GROUP BY ومش جوه aggregate function"
+        },
+        {
+          "key": "d",
+          "en": "GROUP BY needs ORDER BY",
+          "ar": "الـ GROUP BY محتاجة ORDER BY"
+        }
+      ],
+      "correctOptionKey": "c"
+    },
+    {
+      "en": {
+        "text": "3 players have a NULL team. What does GROUP BY team do with them?",
+        "explanation": "GROUP BY collects all NULLs into a single group, so you get team NULL with a count of 3."
+      },
+      "ar": {
+        "text": "3 لعيبة الـ team بتاعهم NULL. الـ GROUP BY team هتعمل فيهم إيه؟",
+        "explanation": "الـ GROUP BY بتلمّ كل الـ NULLs في group واحد، فهيطلع team بـ NULL وجنبه 3."
+      },
+      "options": [
+        {
+          "key": "a",
+          "en": "Each one gets its own group",
+          "ar": "كل واحد في group لوحده"
+        },
+        {
+          "key": "b",
+          "en": "All of them go into one group",
+          "ar": "التلاتة في group واحد"
+        },
+        {
+          "key": "c",
+          "en": "They are removed",
+          "ar": "بيتشالوا من الـ output"
+        },
+        {
+          "key": "d",
+          "en": "The query fails",
+          "ar": "الـ query بتطلع error"
+        }
+      ],
+      "correctOptionKey": "b"
+    },
+    {
+      "en": {
+        "text": "Which query returns the teams that have 3 or more players?",
+        "explanation": "HAVING filters groups after GROUP BY. WHERE filters single rows before grouping, so it can't use COUNT."
+      },
+      "ar": {
+        "text": "أنهي query بتطلّع الفرق اللي فيها 3 لعيبة أو أكتر؟",
+        "explanation": "الـ HAVING بتفلتر الـ groups بعد الـ GROUP BY، إنما الـ WHERE بتفلتر rows مفردة قبل الـ grouping فمينفعش فيها COUNT."
+      },
+      "options": [
+        {
+          "key": "a",
+          "en": "... WHERE COUNT(player) >= 3 GROUP BY team",
+          "ar": "... WHERE COUNT(player) >= 3 GROUP BY team"
+        },
+        {
+          "key": "b",
+          "en": "... GROUP BY team WHERE COUNT(player) >= 3",
+          "ar": "... GROUP BY team WHERE COUNT(player) >= 3"
+        },
+        {
+          "key": "c",
+          "en": "... HAVING team >= 3",
+          "ar": "... HAVING team >= 3"
+        },
+        {
+          "key": "d",
+          "en": "... GROUP BY team HAVING COUNT(player) >= 3",
+          "ar": "... GROUP BY team HAVING COUNT(player) >= 3"
+        }
+      ],
+      "correctOptionKey": "d"
+    }
+  ]
+}

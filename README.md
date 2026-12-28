@@ -1,6 +1,6 @@
-# Course Slides
+# Yehia Tech Resources Maker
 
-Slide decks for Yehia Tech courses, built with the `yehia-tech-slides` skill.
+Course resources for Yehia Tech courses: slide decks (built with the `yehia-tech-slides` skill) and section quizzes.
 
 ```
 Courses/

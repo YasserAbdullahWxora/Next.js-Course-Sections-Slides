@@ -1,0 +1,174 @@
+{
+  "version": 1,
+  "title": {
+    "en": "Section 3 Quiz: Relationships & Logical Processing Order",
+    "ar": "كويز Section 3: الـ Relationships والـ Logical Processing Order"
+  },
+  "questions": [
+    {
+      "en": {
+        "text": "For SELECT * FROM employees WHERE salary > 5000, what is the logical processing order?",
+        "explanation": "FROM prepares the data source, WHERE filters the rows, and SELECT picks the columns last."
+      },
+      "ar": {
+        "text": "في SELECT * FROM employees WHERE salary > 5000، إيه الـ logical processing order؟",
+        "explanation": "الـ FROM بتجهّز الـ data source، والـ WHERE بتفلتر الـ rows، والـ SELECT بتختار الـ columns في الآخر."
+      },
+      "options": [
+        {
+          "key": "a",
+          "en": "SELECT → FROM → WHERE",
+          "ar": "SELECT → FROM → WHERE"
+        },
+        {
+          "key": "b",
+          "en": "FROM → WHERE → SELECT",
+          "ar": "FROM → WHERE → SELECT"
+        },
+        {
+          "key": "c",
+          "en": "WHERE → FROM → SELECT",
+          "ar": "WHERE → FROM → SELECT"
+        },
+        {
+          "key": "d",
+          "en": "FROM → SELECT → WHERE",
+          "ar": "FROM → SELECT → WHERE"
+        }
+      ],
+      "correctOptionKey": "b"
+    },
+    {
+      "en": {
+        "text": "Which database layer decides the execution plan of a query?",
+        "explanation": "The parser checks the syntax, the optimizer picks the fastest plan, and the executor runs it."
+      },
+      "ar": {
+        "text": "أنهي layer في الداتابيز بتحدد الـ execution plan بتاعة الـ query؟",
+        "explanation": "الـ parser بيتأكد من الـ syntax، والـ optimizer بيختار أسرع plan، والـ executor بينفّذها."
+      },
+      "options": [
+        {
+          "key": "a",
+          "en": "Parser",
+          "ar": "الـ Parser"
+        },
+        {
+          "key": "b",
+          "en": "Executor",
+          "ar": "الـ Executor"
+        },
+        {
+          "key": "c",
+          "en": "Optimizer (Planner)",
+          "ar": "الـ Optimizer (Planner)"
+        },
+        {
+          "key": "d",
+          "en": "The table itself",
+          "ar": "الـ table نفسه"
+        }
+      ],
+      "correctOptionKey": "c"
+    },
+    {
+      "en": {
+        "text": "Why is it called the LOGICAL processing order?",
+        "explanation": "It is the order we think with. The optimizer can change the real order, and even change it between runs."
+      },
+      "ar": {
+        "text": "ليه اسمه LOGICAL processing order؟",
+        "explanation": "ده الترتيب اللي بنفكر بيه، إنما الـ optimizer ممكن يغيّر الترتيب الفعلي، وممكن يغيّره من مرة للتانية."
+      },
+      "options": [
+        {
+          "key": "a",
+          "en": "Because it is the exact order the database always runs",
+          "ar": "علشان ده الترتيب اللي الداتابيز بتنفّذه بالظبط دايمًا"
+        },
+        {
+          "key": "b",
+          "en": "Because it is the order we write the clauses in",
+          "ar": "علشان ده ترتيب كتابة الـ clauses"
+        },
+        {
+          "key": "c",
+          "en": "Because the parser follows it",
+          "ar": "علشان الـ parser بيمشي عليه"
+        },
+        {
+          "key": "d",
+          "en": "Because the optimizer may run steps in another order as long as the result is the same",
+          "ar": "علشان الـ optimizer ممكن ينفّذ بترتيب تاني طالما النتيجة واحدة"
+        }
+      ],
+      "correctOptionKey": "d"
+    },
+    {
+      "en": {
+        "text": "One department has many employees. Where does the department_id column go?",
+        "explanation": "In one-to-many, the 'many' side (employees) holds the id of the 'one' side (departments)."
+      },
+      "ar": {
+        "text": "الـ department الواحد فيه employees كتير. الـ department_id column يتحط فين؟",
+        "explanation": "في الـ one-to-many الناحية الـ many (الـ employees) هي اللي بتشيل الـ id بتاع الناحية الـ one (الـ departments)."
+      },
+      "options": [
+        {
+          "key": "a",
+          "en": "In the employees table",
+          "ar": "في table الـ employees"
+        },
+        {
+          "key": "b",
+          "en": "In the departments table",
+          "ar": "في table الـ departments"
+        },
+        {
+          "key": "c",
+          "en": "In a new join table",
+          "ar": "في join table جديد"
+        },
+        {
+          "key": "d",
+          "en": "In both tables",
+          "ar": "في الـ two tables"
+        }
+      ],
+      "correctOptionKey": "a"
+    },
+    {
+      "en": {
+        "text": "A student takes many courses and a course has many students. How is this stored?",
+        "explanation": "Many-to-many needs a join table in the middle. Data that only exists with the relationship (like the purchase time) also lives there."
+      },
+      "ar": {
+        "text": "الـ student بياخد كورسات كتير، والكورس بيشوفه students كتير. ده بيتخزن إزاي؟",
+        "explanation": "الـ many-to-many محتاجة join table في النص، وأي داتا وجودها قايم على العلاقة (زي وقت الشراء) مكانها فيه برضه."
+      },
+      "options": [
+        {
+          "key": "a",
+          "en": "A course_id column in students",
+          "ar": "column اسمه course_id في الـ students"
+        },
+        {
+          "key": "b",
+          "en": "A join table like students_courses with student_id and course_id",
+          "ar": "join table زي students_courses فيه student_id و course_id"
+        },
+        {
+          "key": "c",
+          "en": "A student_id column in courses",
+          "ar": "column اسمه student_id في الـ courses"
+        },
+        {
+          "key": "d",
+          "en": "One wide table for both",
+          "ar": "table واحد عريض للاتنين"
+        }
+      ],
+      "correctOptionKey": "b"
+    }
+  ]
+}
